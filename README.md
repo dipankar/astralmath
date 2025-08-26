@@ -47,16 +47,41 @@ astroguide/
 │   ├── jaimini.py        # Jaimini astrology features
 │   ├── utils.py          # Utility functions
 │   ├── real_time_astronomy.py # Real-time planetary positions
-│   └── llm_interface.py  # AI expert interpretations
+│   ├── llm_interface.py  # AI expert interpretations
+│   ├── cli.py            # CLI application
+│   ├── web.py            # Web service API
+│   └── webapp.py         # Web service entry point
+├── astroguide-ui/        # SvelteKit web interface
+│   ├── src/              # Source code
+│   │   ├── lib/          # Shared utilities and API service
+│   │   ├── routes/       # Page components
+│   │   ├── app.html      # HTML template
+│   │   └── app.css       # Global styles
+│   ├── package.json      # NPM package configuration
+│   ├── svelte.config.js  # SvelteKit configuration
+│   └── vite.config.js    # Vite build configuration
+├── docs/                 # Documentation
+│   ├── README.md         # Documentation index
+│   ├── TODO.md           # Development roadmap
+│   ├── DEVELOPMENT_PLAN.md # Detailed development plan
+│   ├── CLI_SUMMARY.md    # CLI documentation
+│   ├── WEB_SERVICE_SUMMARY.md # Web service documentation
+│   └── FINAL_PROJECT_SUMMARY.md # Complete project documentation
 ├── tests/                # Test suite
-├── TODO.md              # Development roadmap
-├── DEVELOPMENT_PLAN.md  # Detailed development plan
-└── README.md            # This file
+├── pyproject.toml        # Python package configuration
+└── README.md             # This file
 ```
 
 ## Development Status
 
-This project is currently in the planning and refactoring phase. See our [TODO.md](TODO.md) and [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) for detailed development roadmap and implementation plan.
+The AstroGuide project is now complete with all planned components implemented:
+
+1. **Core Library** - Fully functional Python package with comprehensive astrological calculations
+2. **CLI Application** - Complete command-line interface with multiple commands
+3. **Web API** - RESTful API built with FastAPI with automatic documentation
+4. **Web UI** - SvelteKit-based web interface for interactive chart exploration
+
+See the [documentation](docs/) for detailed information about each component.
 
 ## Dependencies
 
@@ -67,22 +92,70 @@ This project is currently in the planning and refactoring phase. See our [TODO.m
 - python-dotenv (for environment variable management)
 - requests (for API calls)
 - openai (for AI-powered interpretations)
+- fastapi (for web service)
+- uvicorn (for web service)
+- svelte (for web UI)
+- sveltekit (for web UI)
 
 ## Installation
 
-*(Installation instructions will be added once the package is properly structured and published)*
+### Core Library and CLI
+```bash
+poetry install
+```
+
+### Web Service
+```bash
+poetry install
+```
+
+### Web UI
+```bash
+cd astroguide-ui
+npm install
+```
 
 ## Usage
 
-*(Usage instructions will be added once the CLI and API are implemented)*
+### CLI Application
+```bash
+# Generate a birth chart
+astroguide chart --year 1990 --month 5 --day 15 --hour 14 --minute 30 --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
+
+# Show planetary positions
+astroguide planets --year 1990 --month 5 --day 15 --hour 14 --minute 30 --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
+```
+
+### Web Service
+```bash
+# Start the web service
+poetry run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
+```
+
+### Web UI
+```bash
+# Navigate to the UI directory
+cd astroguide-ui
+
+# Start the development server
+npm run dev
+```
+
+## Documentation
+
+Detailed documentation for each component is available in the [docs](docs/) directory:
+
+- [CLI Documentation](docs/CLI_SUMMARY.md)
+- [Web Service Documentation](docs/WEB_SERVICE_SUMMARY.md)
+- [Complete Project Documentation](docs/FINAL_PROJECT_SUMMARY.md)
 
 ## Contributing
 
-We welcome contributions! Please see our [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) for information on how to contribute to the project.
+We welcome contributions! Please see our [development plan](docs/DEVELOPMENT_PLAN.md) for information on how to contribute to the project.
 
 ## License
 
-*(License information will be added)*
+MIT License
 
 ## Acknowledgments
 
