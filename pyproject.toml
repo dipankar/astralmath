@@ -18,6 +18,10 @@ pyswisseph = "^2.10.3.2"
 python-dotenv = "^1.0.1"
 requests = "^2.32.3"
 openai = "^1.48.0"
+fastapi = "^0.112.0"
+uvicorn = "^0.30.5"
+pydantic = "^2.9.2"
+aiohttp = "^3.12.15"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3.2"
