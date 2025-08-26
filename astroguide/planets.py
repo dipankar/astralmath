@@ -1,4 +1,4 @@
-from nakshatras import Nakshatra
+from .nakshatras import Nakshatra
 
 class Planet:
     def __init__(self, name, longitude):

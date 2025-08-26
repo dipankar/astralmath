@@ -1,4 +1,4 @@
-from utils import get_sign_name
+from .utils import get_sign_name
 
 
 def calculate_compatibility(chart1, chart2):

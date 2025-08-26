@@ -1,16 +1,16 @@
-from jaimini import JaiminiChart
-from real_time_astronomy import RealTimeAstronomy
+from .jaimini import JaiminiChart
+from .real_time_astronomy import RealTimeAstronomy
 import swisseph as swe
 from datetime import datetime
-from planets import Planet
-from houses import House
-from nakshatras import Nakshatra
-from aspects import calculate_aspects
-from dashas import calculate_dashas
-from yoga import check_advanced_yogas, find_yogas
-from utils import calculate_ayanamsa, calculate_shadbala
-from interpretation import calculate_vimshottari_dasha, get_detailed_planet_interpretation, calculate_transits, calculate_ashtakavarga, calculate_sarvatobhadra_chakra, interpret_transits
-from llm_interface import VedicAstrologyExpert
+from .planets import Planet
+from .houses import House
+from .nakshatras import Nakshatra
+from .aspects import calculate_aspects
+from .dashas import calculate_dashas
+from .yoga import check_advanced_yogas, find_yogas
+from .utils import calculate_ayanamsa, calculate_shadbala
+from .interpretation import calculate_vimshottari_dasha, get_detailed_planet_interpretation, calculate_transits, calculate_ashtakavarga, calculate_sarvatobhadra_chakra, interpret_transits
+from .llm_interface import VedicAstrologyExpert
 
 class VedicChart:
     def __init__(self, date, lat, lon, timezone,use_real_time=False, astronomy_api_key=None):
