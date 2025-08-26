@@ -34,4 +34,4 @@ requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.poetry.scripts]
-astroguide = "astroguide.cli:app"
+astroguide = "astroguide.cli:main"
