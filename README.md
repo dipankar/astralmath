@@ -1,163 +1,207 @@
 # AstroGuide
 
-AstroGuide is a comprehensive Vedic astrology library and application suite that provides tools for generating birth charts, calculating dashas, analyzing transits, and interpreting astrological data using both traditional methods and modern AI-powered expert interpretations.
+A comprehensive Vedic astrology toolkit providing accurate birth chart calculations, interpretations, and multiple interfaces for astrological analysis.
 
-## Project Goals
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Transform AstroGuide into a complete Python package with:
+## Features
 
-1. **Core Library**: A well-documented Python library for Vedic astrology calculations
-2. **CLI Application**: A command-line interface for quick calculations and chart generation
-3. **Web API**: A FastAPI-based RESTful API for integrating astrological calculations into web applications
-4. **Web UI**: A modern Svelte-based user interface for interactive chart exploration
+- **Precise Calculations**: Swiss Ephemeris for astronomical accuracy
+- **Complete System**: Planets, houses, nakshatras, aspects, dashas, yogas
+- **Multiple Interfaces**: Python library, CLI, Web API, Web UI
+- **AI Integration**: OpenAI-powered chart interpretations
+- **Vedic Tradition**: Authentic calculations with modern technology
 
-## Current Features
+## Quick Start
 
-- Birth chart generation with planetary positions
-- House calculations (Placidus system)
-- Nakshatra determination
-- Aspect calculations
-- Dasha period calculations (Vimshottari system)
-- Yoga detection
-- Chart visualization (North Indian and South Indian styles)
-- Expert interpretations using AI (OpenAI GPT)
-- Real-time planetary position updates
-- Compatibility analysis
-- Shadbala calculations
-- Ashtakavarga analysis
-- Sarvatobhadra Chakra analysis
-- Jaimini astrology features
+### Installation
 
-## Project Structure
-
-```
-astroguide/
-├── astroguide/           # Core Python package
-│   ├── __init__.py       # Package initialization
-│   ├── chart.py          # Main chart generation and calculations
-│   ├── planets.py        # Planet class and calculations
-│   ├── houses.py         # House calculations
-│   ├── nakshatras.py     # Nakshatra calculations
-│   ├── aspects.py        # Aspect calculations
-│   ├── dashas.py         # Dasha calculations
-│   ├── yoga.py           # Yoga detection
-│   ├── compatibility.py  # Compatibility analysis
-│   ├── drawing.py        # Chart visualization
-│   ├── interpretation.py # Chart interpretation
-│   ├── jaimini.py        # Jaimini astrology features
-│   ├── utils.py          # Utility functions
-│   ├── real_time_astronomy.py # Real-time planetary positions
-│   ├── llm_interface.py  # AI expert interpretations
-│   ├── cli.py            # CLI application
-│   ├── web.py            # Web service API
-│   └── webapp.py         # Web service entry point
-├── astroguide-ui/        # SvelteKit web interface
-│   ├── src/              # Source code
-│   │   ├── lib/          # Shared utilities and API service
-│   │   ├── routes/       # Page components
-│   │   ├── app.html      # HTML template
-│   │   └── app.css       # Global styles
-│   ├── package.json      # NPM package configuration
-│   ├── svelte.config.js  # SvelteKit configuration
-│   └── vite.config.js    # Vite build configuration
-├── docs/                 # Documentation
-│   ├── README.md         # Documentation index
-│   ├── TODO.md           # Development roadmap
-│   ├── DEVELOPMENT_PLAN.md # Detailed development plan
-│   ├── CLI_SUMMARY.md    # CLI documentation
-│   ├── WEB_SERVICE_SUMMARY.md # Web service documentation
-│   └── FINAL_PROJECT_SUMMARY.md # Complete project documentation
-├── tests/                # Test suite
-├── pyproject.toml        # Python package configuration
-└── README.md             # This file
-```
-
-## Development Status
-
-The AstroGuide project is now complete with all planned components implemented:
-
-1. **Core Library** - Fully functional Python package with comprehensive astrological calculations
-2. **CLI Application** - Complete command-line interface with multiple commands
-3. **Web API** - RESTful API built with FastAPI with automatic documentation
-4. **Web UI** - SvelteKit-based web interface for interactive chart exploration
-
-See the [documentation](docs/) for detailed information about each component.
-
-## Dependencies
-
-- Python 3.11+
-- swisseph (Swiss Ephemeris library for astronomical calculations)
-- matplotlib (for chart visualization)
-- pytz (for timezone handling)
-- python-dotenv (for environment variable management)
-- requests (for API calls)
-- openai (for AI-powered interpretations)
-- fastapi (for web service)
-- uvicorn (for web service)
-- svelte (for web UI)
-- sveltekit (for web UI)
-
-## Installation
-
-### Core Library and CLI
 ```bash
+# Install the library
 poetry install
+
+# Or using pip
+pip install astroguide
 ```
 
-### Web Service
-```bash
-poetry install
-```
+### Basic Usage
 
-### Web UI
-```bash
-cd astroguide-ui
-npm install
-```
+```python
+from astroguide import VedicChart
+from datetime import datetime
+import pytz
 
-## Usage
-
-### CLI Application
-```bash
 # Generate a birth chart
-astroguide chart --year 1990 --month 5 --day 15 --hour 14 --minute 30 --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
+birth_time = datetime(1990, 5, 15, 14, 30, tzinfo=pytz.timezone('Asia/Kolkata'))
+chart = VedicChart(birth_time, 28.6139, 77.2090, 'Asia/Kolkata')
+
+# Access chart information
+print(f"Ascendant: {chart.ascendant:.2f}°")
+print(f"Sun in {chart.planets['SU'].sign} sign")
+print(f"Moon in {chart.planets['MO'].nakshatra.name} nakshatra")
+```
+
+### Command Line
+
+```bash
+# Generate a chart
+astroguide chart --year 1990 --month 5 --day 15 --hour 14 --minute 30 \
+  --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
 
 # Show planetary positions
-astroguide planets --year 1990 --month 5 --day 15 --hour 14 --minute 30 --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
+astroguide planets --year 1990 --month 5 --day 15 --hour 14 --minute 30 \
+  --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
 ```
 
-### Web Service
+### Web API
+
 ```bash
-# Start the web service
+# Start the API server
 poetry run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
+
+# API documentation available at: http://localhost:8000/docs
 ```
 
-### Web UI
+### Web Interface
+
 ```bash
-# Navigate to the UI directory
+# Start the web UI
 cd astroguide-ui
-
-# Start the development server
+npm install
 npm run dev
+
+# Access at: http://localhost:5173
 ```
+
+## Architecture
+
+```
+┌─────────────────────────────────────────────────┐
+│                  Web UI (Svelte)                │
+├─────────────────────────────────────────────────┤
+│              Web API (FastAPI)                  │
+├─────────────────────────────────────────────────┤
+│               CLI Application                   │
+├─────────────────────────────────────────────────┤
+│              Core Library (Python)              │
+├─────────────────────────────────────────────────┤
+│            Swiss Ephemeris (C Library)          │
+└─────────────────────────────────────────────────┘
+```
+
+## Supported Calculations
+
+### Core Features
+- **Planetary Positions**: Sidereal coordinates for all 9 planets
+- **House System**: Placidus house calculations
+- **Nakshatras**: 27 lunar mansions with pada divisions
+- **Aspects**: Traditional and modern aspect calculations
+- **Dashas**: Vimshottari dasha system with sub-periods
+
+### Advanced Features
+- **Yogas**: Raja, Dhana, and other planetary combinations
+- **Shadbala**: Six-fold planetary strength analysis
+- **Ashtakavarga**: Benefic point system for all planets
+- **Jaimini**: Alternative calculation system
+- **Compatibility**: Guna Milan for relationship analysis
+
+### AI Integration
+- **OpenAI**: Natural language chart interpretations
+- **Contextual**: Explanations tailored to individual charts
+- **Educational**: Learn astrology through AI explanations
 
 ## Documentation
 
-Detailed documentation for each component is available in the [docs](docs/) directory:
+Comprehensive documentation is available in the [`docs/`](docs/) directory:
 
-- [CLI Documentation](docs/CLI_SUMMARY.md)
-- [Web Service Documentation](docs/WEB_SERVICE_SUMMARY.md)
-- [Complete Project Documentation](docs/FINAL_PROJECT_SUMMARY.md)
+- **[Complete Documentation](docs/README.md)** - Start here for full documentation
+- **[API Reference](docs/API_REFERENCE.md)** - Function and endpoint documentation
+- **[Astrology Calculations](docs/ASTROLOGY_CALCULATIONS.md)** - Detailed calculation methods
+- **[Architecture Guide](docs/ARCHITECTURE.md)** - System design and components
 
-## Contributing
+### Component Documentation
+- **[CLI Guide](docs/CLI_SUMMARY.md)** - Command-line interface usage
+- **[Web API Guide](docs/WEB_SERVICE_SUMMARY.md)** - REST API documentation
+- **[Web UI Guide](docs/UI_SUMMARY.md)** - Web interface features
 
-We welcome contributions! Please see our [development plan](docs/DEVELOPMENT_PLAN.md) for information on how to contribute to the project.
+## Requirements
+
+- **Python**: 3.11 or higher
+- **Node.js**: 16+ (for web UI)
+- **Dependencies**: Swiss Ephemeris, FastAPI, SvelteKit
+
+## Development
+
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/astroguide.git
+cd astroguide
+
+# Install dependencies
+poetry install
+
+# Run tests
+poetry run pytest
+
+# Start development server
+poetry run uvicorn astroguide.web:app --reload
+```
+
+## Examples
+
+### Chart Analysis
+```python
+# Generate detailed chart analysis
+from astroguide import VedicChart, interpret_chart
+
+chart = VedicChart(birth_time, latitude, longitude, timezone)
+interpretation = interpret_chart(chart)
+
+# Print yogas
+for yoga in chart.yogas:
+    print(f"{yoga.name}: {yoga.description}")
+
+# Print current dasha
+current_dasha = chart.vimshottari_dasha
+print(f"Current period: {current_dasha['current_mahadasha']}")
+```
+
+### Compatibility Analysis
+```python
+from astroguide import calculate_compatibility
+
+# Calculate relationship compatibility
+compatibility = calculate_compatibility(chart1, chart2)
+print(f"Compatibility score: {compatibility['total_score']}/36")
+```
+
+### Chart Visualization
+```python
+from astroguide import draw_north_indian_chart, draw_south_indian_chart
+
+# Draw traditional chart styles
+draw_north_indian_chart(chart, 'north_chart.png')
+draw_south_indian_chart(chart, 'south_chart.png')
+```
 
 ## License
 
-MIT License
+MIT License - see [LICENSE](LICENSE) file for details.
 
 ## Acknowledgments
 
-- Swiss Ephemeris for astronomical calculations
-- OpenAI for AI-powered interpretations
+- **Swiss Ephemeris** - Astronomical calculations
+- **OpenAI** - AI-powered interpretations
+- **Vedic Tradition** - Traditional astrological knowledge
+- **Open Source Community** - Development tools and libraries
+
+## Support
+
+- **Documentation**: [docs/](docs/) directory
+- **Issues**: [GitHub Issues](https://github.com/yourusername/astroguide/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/yourusername/astroguide/discussions)
+
+---
+
+*AstroGuide combines ancient Vedic wisdom with modern technology to provide accurate, accessible astrological analysis.*
