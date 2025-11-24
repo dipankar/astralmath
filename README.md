@@ -19,7 +19,7 @@ A comprehensive Vedic astrology toolkit providing accurate birth chart calculati
 
 ```bash
 # Install the library
-poetry install
+uv sync --all-extras
 
 # Or using pip
 pip install astroguide
@@ -58,7 +58,7 @@ astroguide planets --year 1990 --month 5 --day 15 --hour 14 --minute 30 \
 
 ```bash
 # Start the API server
-poetry run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
+uv run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
 
 # API documentation available at: http://localhost:8000/docs
 ```
@@ -139,13 +139,13 @@ git clone https://github.com/yourusername/astroguide.git
 cd astroguide
 
 # Install dependencies
-poetry install
+uv sync --all-extras
 
 # Run tests
-poetry run pytest
+uv run pytest
 
 # Start development server
-poetry run uvicorn astroguide.web:app --reload
+uv run uvicorn astroguide.web:app --reload
 ```
 
 ## Examples

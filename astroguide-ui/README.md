@@ -92,7 +92,7 @@ The UI connects to the AstroGuide API server. Ensure the backend is running:
 
 ```bash
 # In the main astroguide directory
-poetry run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
+uv run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
 ```
 
 ### API Configuration

@@ -99,15 +99,15 @@ The web service follows a clean architecture pattern:
 ### Development Mode
 ```bash
 # Using uvicorn directly
-poetry run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000 --reload
+uv run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000 --reload
 
 # Or using the webapp module
-poetry run python -m astroguide.webapp
+uv run python -m astroguide.webapp
 ```
 
 ### Production Mode
 ```bash
-poetry run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
+uv run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
 ```
 
 ## Testing

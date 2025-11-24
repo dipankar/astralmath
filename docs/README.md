@@ -7,7 +7,7 @@ Welcome to the comprehensive documentation for AstroGuide, a complete Vedic astr
 ### Installation
 ```bash
 # Install the core library
-poetry install
+uv sync --all-extras
 
 # Install UI dependencies
 cd astroguide-ui
@@ -105,7 +105,7 @@ astroguide planets --year 1990 --month 5 --day 15 --hour 14 --minute 30 \
 ### Using the Web API
 ```bash
 # Start the web service
-poetry run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
+uv run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
 
 # Generate chart via API
 curl -X POST "http://localhost:8000/chart" \
@@ -172,7 +172,7 @@ npm run dev
 ### Technology Stack
 - **Backend**: Python 3.11+, FastAPI, Swiss Ephemeris
 - **Frontend**: SvelteKit, Vite, modern JavaScript
-- **Dependencies**: Poetry (Python), npm (Node.js)
+- **Dependencies**: uv (Python), npm (Node.js)
 - **Testing**: pytest, component testing
 
 ### Contributing
@@ -189,14 +189,14 @@ git clone https://github.com/yourusername/astroguide.git
 cd astroguide
 
 # Install Python dependencies
-poetry install
+uv sync --all-extras
 
 # Install UI dependencies
 cd astroguide-ui
 npm install
 
 # Run tests
-poetry run pytest
+uv run pytest
 ```
 
 ## Support and Resources

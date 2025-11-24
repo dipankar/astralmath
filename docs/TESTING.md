@@ -84,7 +84,7 @@ async def test_chart_endpoint_invalid_data() # Error handling validation
 
 ```bash
 # Install dependencies
-poetry install
+uv sync --all-extras
 
 # Or with pip
 pip install -e .
@@ -134,7 +134,7 @@ API endpoint tests require the AstroGuide web service to be running:
 
 ```bash
 # Terminal 1: Start the web service
-poetry run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
+uv run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
 
 # Terminal 2: Run API tests
 pytest tests/test_api_endpoints.py
@@ -241,7 +241,7 @@ Tests are designed for CI/CD integration:
 # Example GitHub Actions workflow
 - name: Run Tests
   run: |
-    poetry install
+    uv sync --all-extras
     pytest tests/ --cov=astroguide
 ```
 

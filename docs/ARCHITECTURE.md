@@ -219,7 +219,7 @@ graph TD
 ## Deployment Architecture
 
 ### Development
-- **Python**: Poetry for dependency management
+- **Python**: uv for dependency management
 - **Node.js**: npm for UI dependencies
 - **Local**: uvicorn development server
 

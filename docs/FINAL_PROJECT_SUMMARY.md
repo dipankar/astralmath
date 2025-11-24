@@ -156,7 +156,7 @@ astroguide/
 
 ### Core Library
 ```bash
-poetry install
+uv sync --all-extras
 ```
 
 ### CLI Application
@@ -177,7 +177,7 @@ astroguide compatibility --year1 1990 --month1 5 --day1 15 --hour1 14 --minute1 
 ### Web Service
 ```bash
 # Start the web service
-poetry run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
+uv run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
 
 # Generate a birth chart (API call)
 curl -X POST "http://localhost:8000/chart" -H "Content-Type: application/json" -d '{
