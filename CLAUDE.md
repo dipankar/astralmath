@@ -15,25 +15,25 @@ AstroGuide is a comprehensive Vedic astrology toolkit with four main components:
 ### Python Backend
 ```bash
 # Install dependencies
-poetry install
+uv sync --all-extras
 
 # Run CLI commands
-poetry run astroguide chart --year 1990 --month 5 --day 15 --hour 14 --minute 30 --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
-poetry run astroguide planets [same args]
-poetry run astroguide compatibility [args for two people]
+uv run astroguide chart --year 1990 --month 5 --day 15 --hour 14 --minute 30 --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
+uv run astroguide planets [same args]
+uv run astroguide compatibility [args for two people]
 
 # Start web API server
-poetry run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
+uv run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
 
 # Run tests
-poetry run pytest
-poetry run pytest tests/test_specific.py  # single test file
-poetry run pytest -k "test_function_name"  # specific test
+uv run pytest
+uv run pytest tests/test_specific.py  # single test file
+uv run pytest -k "test_function_name"  # specific test
 
 # Code quality
-poetry run black astroguide/  # format code
-poetry run flake8 astroguide/  # linting
-poetry run mypy astroguide/   # type checking
+uv run black astroguide/  # format code
+uv run flake8 astroguide/  # linting
+uv run mypy astroguide/   # type checking
 ```
 
 ### Vue Frontend
@@ -115,7 +115,7 @@ npm run lint
 ## Testing Strategy
 
 - **Backend**: pytest with test files in `tests/`
-- **Coverage**: Use `poetry run pytest --cov=astroguide`
+- **Coverage**: Use `uv run pytest --cov=astroguide`
 - **Test Structure**: Each module has corresponding test file
 - **Sample Data**: Tests use known birth charts for validation
 

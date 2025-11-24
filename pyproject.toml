@@ -1,41 +1,43 @@
-[tool.poetry]
+[project]
 name = "astroguide"
 version = "0.1.0"
 description = "A comprehensive Vedic astrology library with CLI, web API, and web UI"
-authors = ["Dipankar Sarkar <me@dipankar.name>"]
+authors = [{ name = "Dipankar Sarkar", email = "me@dipankar.name" }]
 readme = "README.md"
-license = "MIT"
-repository = "https://github.com/yourusername/astroguide"
-documentation = "https://github.com/yourusername/astroguide#readme"
+license = { text = "MIT" }
+requires-python = ">=3.11"
 keywords = ["vedic astrology", "jyotish", "astrology", "chart calculation", "birth chart"]
+dependencies = [
+    "matplotlib>=3.9.2",
+    "swisseph>=0.0.0.dev1",
+    "pytz>=2024.2",
+    "pyswisseph>=2.10.3.2",
+    "python-dotenv>=1.0.1",
+    "requests>=2.32.3",
+    "openai>=1.48.0",
+    "fastapi>=0.112.0",
+    "uvicorn>=0.30.5",
+    "pydantic>=2.9.2",
+    "aiohttp>=3.12.15",
+    "typer>=0.12.3",
+]
 
-[tool.poetry.dependencies]
-python = "^3.11"
-matplotlib = "^3.9.2"
-swisseph = "^0.0.0.dev1"
-pytz = "^2024.2"
-pyswisseph = "^2.10.3.2"
-python-dotenv = "^1.0.1"
-requests = "^2.32.3"
-openai = "^1.48.0"
-fastapi = "^0.112.0"
-uvicorn = "^0.30.5"
-pydantic = "^2.9.2"
-aiohttp = "^3.12.15"
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.2",
+    "pytest-cov>=5.0.0",
+    "black>=24.8.0",
+    "flake8>=7.1.1",
+    "mypy>=1.11.1",
+]
 
-[tool.poetry.group.dev.dependencies]
-pytest = "^8.3.2"
-pytest-cov = "^5.0.0"
-black = "^24.8.0"
-flake8 = "^7.1.1"
-mypy = "^1.11.1"
-typer = "^0.12.3"
-fastapi = "^0.112.0"
-uvicorn = "^0.30.5"
+[project.scripts]
+astroguide = "astroguide.cli:main"
+
+[project.urls]
+Repository = "https://github.com/yourusername/astroguide"
+Documentation = "https://github.com/yourusername/astroguide#readme"
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
-
-[tool.poetry.scripts]
-astroguide = "astroguide.cli:main"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
