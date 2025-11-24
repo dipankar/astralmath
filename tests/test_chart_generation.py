@@ -52,8 +52,9 @@ class TestChartGeneration:
         chart = VedicChart(date, lat, lon, 'Asia/Kolkata')
 
         assert len(chart.houses) == 12
-        for i, house in enumerate(chart.houses):
-            assert house.number == i + 1
+        for i in range(1, 13):
+            house = chart.houses[i]
+            assert house.number == i
             assert 0 <= house.longitude < 360
             assert 1 <= house.sign <= 12
 
