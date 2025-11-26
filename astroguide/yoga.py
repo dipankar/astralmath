@@ -50,10 +50,9 @@ def check_advanced_yogas(chart):
 
     return yogas
 
+from .data.zodiac import get_sign_from_longitude, get_sign_ruler
+
 def get_lord_of_sign(longitude):
-    sign = int(longitude / 30) + 1
-    lords = {
-        1: 'MA', 2: 'VE', 3: 'ME', 4: 'MO', 5: 'SU', 6: 'ME',
-        7: 'VE', 8: 'MA', 9: 'JU', 10: 'SA', 11: 'SA', 12: 'JU'
-    }
-    return lords[sign]
+    """Get the ruling planet of a sign from longitude."""
+    sign = get_sign_from_longitude(longitude)
+    return get_sign_ruler(sign)

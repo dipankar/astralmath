@@ -21,17 +21,9 @@ def calculate_ayanamsa(date):
     return ayanamsa
 
 def get_sign_name(sign_number):
-    """
-    Get the name of a zodiac sign based on its number (1-12).
-    
-    :param sign_number: Integer representing the sign (1 for Aries, 2 for Taurus, etc.)
-    :return: String name of the sign
-    """
-    signs = [
-        "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
-        "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"
-    ]
-    return signs[(sign_number - 1) % 12]
+    """Get zodiac sign name from sign number (1-12)."""
+    from .data.zodiac import get_sign_name as _get_sign_name
+    return _get_sign_name(sign_number)
 
 def get_house_signification(house_num):
     """

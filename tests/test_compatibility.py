@@ -62,16 +62,16 @@ class TestCompatibility:
         compatibility = calculate_compatibility(self.chart1, self.chart1)
 
         assert compatibility is not None
-        # Self-compatibility should be very high
-        assert compatibility["overall_score"] >= 100
+        # Self-compatibility should be high (max 36 in Ashtakoota system)
+        assert compatibility["overall_score"] >= 18  # At least 50% for self
 
     def test_compatibility_different_persons(self):
         """Test compatibility between different persons."""
         compatibility = calculate_compatibility(self.chart1, self.chart2)
 
         assert compatibility is not None
-        # Should return some meaningful score
-        assert 0 <= compatibility["overall_score"] <= 200
+        # Should return Ashtakoota score (0-36 range)
+        assert 0 <= compatibility["overall_score"] <= 36
 
     def test_multiple_compatibility_calculations(self):
         """Test multiple compatibility calculations are consistent."""
@@ -106,16 +106,15 @@ if __name__ == "__main__":
     compatibility = calculate_compatibility(chart1, chart2)
 
     print("Compatibility calculated successfully!")
-    print(f"Total Score: {compatibility['total_score']}/36")
+    print(f"Overall Score: {compatibility['overall_score']:.2f}")
 
-    if "detailed_scores" in compatibility:
+    if "aspects" in compatibility:
         print("\nDetailed Breakdown:")
-        for category, scores in compatibility["detailed_scores"].items():
-            if isinstance(scores, dict) and "score" in scores and "max_score" in scores:
-                print(f"  {category.title()}: {scores['score']}/{scores['max_score']}")
+        for category, score in compatibility["aspects"].items():
+            print(f"  {category.replace('_', ' ').title()}: {score:.2f}")
 
     # Compatibility level assessment
-    score = compatibility['total_score']
+    score = compatibility['overall_score']
     if score >= 27:
         level = "Excellent"
     elif score >= 20:

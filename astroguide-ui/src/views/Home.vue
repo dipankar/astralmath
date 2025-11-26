@@ -26,6 +26,60 @@
       </div>
     </div>
 
+    <!-- Current Planetary Positions (always visible, auto-refreshing) -->
+    <div class="card p-6 bg-surface-100-800-token">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-bold text-primary-600-300-token">Current Planetary Positions</h2>
+        <div class="flex items-center gap-2">
+          <span v-if="currentPositions" class="text-xs text-surface-500">
+            Updates every 60s
+          </span>
+          <button
+            @click="loadDefaultPositions"
+            :disabled="positionsLoading"
+            class="btn btn-sm variant-ghost-primary"
+          >
+            {{ positionsLoading ? 'Updating...' : 'Refresh' }}
+          </button>
+        </div>
+      </div>
+
+      <div v-if="positionsLoading && !currentPositions" class="flex items-center justify-center h-32">
+        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500"></div>
+      </div>
+
+      <div v-else-if="currentPositions">
+        <p class="text-sm text-surface-500 mb-4">
+          As of {{ formatDateTime(currentPositions.date) }} (Sidereal/Lahiri Ayanamsa)
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div
+            v-for="(pos, code) in currentPositions.positions"
+            :key="code"
+            class="p-4 bg-surface-50-900-token rounded-lg"
+          >
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-lg font-bold text-primary-500">{{ pos.name }}</h3>
+                <div class="text-surface-600-300-token">{{ pos.sign }}</div>
+              </div>
+              <div class="text-right">
+                <div class="text-lg font-mono">{{ pos.degree.toFixed(2) }}&#176;</div>
+                <div class="text-sm text-surface-500">{{ pos.nakshatra }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div v-else class="text-center text-surface-500 py-8">
+        <p>Unable to load planetary positions</p>
+        <button @click="loadDefaultPositions" class="btn btn-sm variant-ghost-primary mt-2">
+          Try Again
+        </button>
+      </div>
+    </div>
+
     <!-- Features Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       <div
@@ -61,41 +115,23 @@
         </button>
       </div>
       <p v-if="apiStatus === 'disconnected'" class="text-error-500 mt-2 text-sm">
-        Please ensure the AstroGuide API server is running on http://localhost:8000
+        Please ensure the AstroGuide API server is running on http://localhost:8001
       </p>
     </div>
 
     <!-- Quick Actions -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Sample Chart -->
-      <div class="card p-6 bg-surface-100-800-token">
-        <h3 class="text-xl font-bold mb-4 text-primary-600-300-token">Try a Sample Chart</h3>
-        <p class="text-surface-600-300-token mb-4">
-          Generate a sample birth chart to explore AstroGuide's features
-        </p>
-        <button
-          @click="generateSampleChart"
-          :disabled="loading"
-          class="btn variant-filled-secondary"
-        >
-          {{ loading ? 'Generating...' : 'Generate Sample Chart' }}
-        </button>
-      </div>
-
-      <!-- Current Planets -->
-      <div class="card p-6 bg-surface-100-800-token">
-        <h3 class="text-xl font-bold mb-4 text-primary-600-300-token">Current Planetary Positions</h3>
-        <p class="text-surface-600-300-token mb-4">
-          View real-time planetary positions for your location
-        </p>
-        <button
-          @click="getCurrentPositions"
-          :disabled="loading"
-          class="btn variant-filled-tertiary"
-        >
-          {{ loading ? 'Loading...' : 'View Current Positions' }}
-        </button>
-      </div>
+    <div class="card p-6 bg-surface-100-800-token">
+      <h3 class="text-xl font-bold mb-4 text-primary-600-300-token">Try a Sample Chart</h3>
+      <p class="text-surface-600-300-token mb-4">
+        Generate a sample birth chart to explore AstroGuide's features including Ashtakavarga, Shadbala, Jaimini analysis, and more.
+      </p>
+      <button
+        @click="generateSampleChart"
+        :disabled="loading"
+        class="btn variant-filled-secondary"
+      >
+        {{ loading ? 'Generating...' : 'Generate Sample Chart' }}
+      </button>
     </div>
 
     <!-- About Section -->
@@ -111,17 +147,17 @@
         </p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
           <div class="text-center">
-            <div class="text-3xl mb-2">🎯</div>
+            <div class="text-3xl mb-2">&#127919;</div>
             <h4 class="font-bold text-primary-600-300-token">Precision</h4>
             <p class="text-sm text-surface-600-300-token">Arc-second accuracy</p>
           </div>
           <div class="text-center">
-            <div class="text-3xl mb-2">📚</div>
+            <div class="text-3xl mb-2">&#128218;</div>
             <h4 class="font-bold text-primary-600-300-token">Traditional</h4>
             <p class="text-sm text-surface-600-300-token">Authentic Vedic methods</p>
           </div>
           <div class="text-center">
-            <div class="text-3xl mb-2">💻</div>
+            <div class="text-3xl mb-2">&#128187;</div>
             <h4 class="font-bold text-primary-600-300-token">Modern</h4>
             <p class="text-sm text-surface-600-300-token">Contemporary interface</p>
           </div>
@@ -132,7 +168,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { astroAPI } from '@/services/api'
 import { useNotifications } from '@/composables/useNotifications'
@@ -144,36 +180,41 @@ const { success, error } = useNotifications()
 const apiStatus = ref('checking')
 const checking = ref(false)
 const loading = ref(false)
+const positionsLoading = ref(false)
+const currentPositions = ref(null)
+
+// Auto-refresh interval
+let refreshInterval = null
 
 // Features data
 const features = [
   {
-    icon: '⭐',
+    icon: '\u2B50',
     title: 'Birth Charts',
     description: 'Generate detailed Vedic birth charts with planetary positions, houses, and nakshatras'
   },
   {
-    icon: '🔮',
+    icon: '\uD83D\uDD2E',
     title: 'Predictions',
     description: 'Analyze dashas, yogas, and planetary periods for timing and life events'
   },
   {
-    icon: '💕',
+    icon: '\uD83D\uDC95',
     title: 'Compatibility',
     description: 'Calculate relationship compatibility using traditional Guna Milan methods'
   },
   {
-    icon: '🌟',
+    icon: '\uD83C\uDF1F',
     title: 'Real-time Data',
     description: 'Access current planetary positions and transit information'
   },
   {
-    icon: '🧠',
+    icon: '\uD83E\uDDE0',
     title: 'AI Insights',
     description: 'Get personalized interpretations powered by advanced AI technology'
   },
   {
-    icon: '📊',
+    icon: '\uD83D\uDCCA',
     title: 'Advanced Analysis',
     description: 'Explore Shadbala, Ashtakavarga, and other sophisticated calculations'
   }
@@ -224,27 +265,51 @@ const generateSampleChart = async () => {
   }
 }
 
-const getCurrentPositions = async () => {
-  loading.value = true
+const fetchPositions = async (latitude, longitude, showNotification = false) => {
+  positionsLoading.value = true
   try {
-    // Use default location (Delhi) if geolocation not available
-    const latitude = 28.6139
-    const longitude = 77.2090
-
     const positions = await astroAPI.getCurrentPositions(latitude, longitude)
-    success('Current planetary positions retrieved')
-
-    // You could show positions in a modal or navigate to a positions page
-    console.log('Current positions:', positions)
+    currentPositions.value = positions
+    if (showNotification) {
+      success('Planetary positions updated')
+    }
   } catch (err) {
-    error(`Failed to get current positions: ${err.message}`)
+    if (showNotification) {
+      error(`Failed to get current positions: ${err.message}`)
+    }
   } finally {
-    loading.value = false
+    positionsLoading.value = false
+  }
+}
+
+const loadDefaultPositions = () => {
+  fetchPositions(28.6139, 77.2090, true)
+}
+
+const formatDateTime = (isoString) => {
+  try {
+    return new Date(isoString).toLocaleString()
+  } catch {
+    return isoString
   }
 }
 
 // Initialize
 onMounted(() => {
   checkApiStatus()
+  // Auto-load planetary positions (Delhi coordinates as default)
+  fetchPositions(28.6139, 77.2090, false)
+  // Set up 60-second auto-refresh interval
+  refreshInterval = setInterval(() => {
+    fetchPositions(28.6139, 77.2090, false)
+  }, 60000)
+})
+
+// Cleanup on unmount
+onUnmounted(() => {
+  if (refreshInterval) {
+    clearInterval(refreshInterval)
+    refreshInterval = null
+  }
 })
 </script>

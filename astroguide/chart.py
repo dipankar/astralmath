@@ -1,41 +1,42 @@
-from .jaimini import JaiminiChart
 from .real_time_astronomy import RealTimeAstronomy
-import swisseph as swe
-from datetime import datetime
-from .planets import Planet
-from .houses import House
-from .nakshatras import Nakshatra
-from .aspects import calculate_aspects
-from .dashas import calculate_dashas
-from .yoga import check_advanced_yogas, find_yogas
-from .utils import calculate_ayanamsa, calculate_shadbala
-from .interpretation import calculate_vimshottari_dasha, get_detailed_planet_interpretation, calculate_transits, calculate_ashtakavarga, calculate_sarvatobhadra_chakra, interpret_transits
+from .calculations import calculate_transits, interpret_transits
+from .interpretations.chart_interpreter import get_detailed_planet_interpretation
 from .llm_interface import VedicAstrologyExpert
 
 class VedicChart:
-    def __init__(self, date, lat, lon, timezone,use_real_time=False, astronomy_api_key=None):
-        self.date = date
-        self.lat = lat
-        self.lon = lon
-        self.timezone = timezone
-        self.ayanamsa = calculate_ayanamsa(date)
-        self.planets = self._calculate_planets()
-        self.houses = self._calculate_houses()
-        self.ascendant = self._calculate_ascendant()
-        self._assign_planets_to_houses()
-        self.aspects = calculate_aspects(self.planets)
-        self.dashas = calculate_dashas(self.planets['MO'].longitude)
-        self.yogas = find_yogas(self)
-        self.shadbala = calculate_shadbala(self)
-        self.advanced_yogas = check_advanced_yogas(self)
-        self.vimshottari_dasha = calculate_vimshottari_dasha(self.planets['MO'].longitude, date)
-        self.ashtakavarga = calculate_ashtakavarga(self)
-        self.sarvatobhadra_chakra = calculate_sarvatobhadra_chakra(self)
-        self.jaimini_chart = JaiminiChart(self)
-        
-        if use_real_time and astronomy_api_key:
-            self.real_time_astronomy = RealTimeAstronomy(astronomy_api_key)
-            self.update_with_real_time_data(lat, lon)
+    def __init__(self, date, lat, lon, timezone):
+        """
+        Initialize VedicChart using ChartBuilder for full chart.
+
+        For selective calculations, use ChartBuilder directly.
+
+        Args:
+            date: Birth datetime
+            lat: Latitude
+            lon: Longitude
+            timezone: Timezone string
+        """
+        # Use ChartBuilder to create full chart
+        from .chart_builder import ChartBuilder
+        full_chart = ChartBuilder.build_full(date, lat, lon, timezone)
+
+        # Copy all attributes from built chart
+        self.date = full_chart.date
+        self.lat = full_chart.lat
+        self.lon = full_chart.lon
+        self.timezone = full_chart.timezone
+        self.ayanamsa = full_chart.ayanamsa
+        self.planets = full_chart.planets
+        self.houses = full_chart.houses
+        self.ascendant = full_chart.ascendant
+        self.aspects = full_chart.aspects
+        self.yogas = full_chart.yogas
+        self.shadbala = full_chart.shadbala
+        self.advanced_yogas = full_chart.advanced_yogas
+        self.vimshottari_dasha = full_chart.vimshottari_dasha
+        self.ashtakavarga = full_chart.ashtakavarga
+        self.sarvatobhadra_chakra = full_chart.sarvatobhadra_chakra
+        self.jaimini_chart = full_chart.jaimini_chart
 
     def update_with_real_time_data(self, lat, lon):
         real_time_positions = self.real_time_astronomy.get_planet_positions(lat, lon)

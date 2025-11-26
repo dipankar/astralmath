@@ -1,36 +1,113 @@
 from .nakshatras import Nakshatra
+from .data.zodiac import (
+    get_sign_from_longitude,
+    get_sign_name,
+    get_sign_ruler,
+    EXALTATION_SIGNS,
+    DEBILITATION_SIGNS,
+    MOOLATRIKONA_SIGNS,
+    OWN_SIGNS
+)
 
 class Planet:
     def __init__(self, name, longitude):
         self.name = name
         self.longitude = longitude
-        self.sign = self._calculate_sign()
+        self.sign = get_sign_from_longitude(longitude)
         self.nakshatra = Nakshatra(self.longitude)
         self.house = None
 
-    def _calculate_sign(self):
-        return int(self.longitude / 30) + 1
-    
     def get_moolatrikona_sign(self):
-        moolatrikona_signs = {
-            'SU': 5, 'MO': 2, 'MA': 1, 'ME': 6, 'JU': 9, 'VE': 7, 'SA': 10, 'RA': 11, 'KE': 3
-        }
-        return moolatrikona_signs.get(self.name, 1)
-    
+        """Get the moolatrikona sign for this planet."""
+        return MOOLATRIKONA_SIGNS.get(self.name, 1)
+
     def get_exaltation_sign(self):
-        exaltation_signs = {
-            'SU': 1, 'MO': 2, 'MA': 10, 'ME': 6, 'JU': 4, 'VE': 12, 'SA': 7, 'RA': 3, 'KE': 9
-        }
-        return exaltation_signs.get(self.name, 1)
-    
+        """Get the exaltation sign for this planet."""
+        return EXALTATION_SIGNS.get(self.name, 1)
+
     def get_own_sign(self):
-        own_signs = {
-            'SU': 5, 'MO': 4, 'MA': [1, 8], 'ME': [3, 6], 'JU': [9, 12], 'VE': [2, 7], 'SA': [10, 11], 'RA': 11, 'KE': 3
-        }
-        return own_signs.get(self.name, [1])[0] if isinstance(own_signs.get(self.name), list) else own_signs.get(self.name, 1)
-    
+        """Get the own sign for this planet."""
+        own = OWN_SIGNS.get(self.name, [1])
+        return own[0] if isinstance(own, list) else own
+
     def get_debilitation_sign(self):
-        debilitation_signs = {
-            'SU': 7, 'MO': 8, 'MA': 4, 'ME': 12, 'JU': 10, 'VE': 6, 'SA': 1, 'RA': 9, 'KE': 3
-        }
-        return debilitation_signs.get(self.name, 1)
+        """Get the debilitation sign for this planet."""
+        return DEBILITATION_SIGNS.get(self.name, 1)
+
+    def get_sign_name(self):
+        """Get the name of the zodiac sign this planet is in."""
+        return get_sign_name(self.sign)
+
+    def get_sign_ruler(self):
+        """Get the ruling planet of the sign this planet is in."""
+        return get_sign_ruler(self.sign)
+
+    def get_dignity(self):
+        """
+        Get the dignity status of this planet in its current sign.
+
+        Returns:
+            str: One of 'exalted', 'moolatrikona', 'own', 'debilitated', or 'neutral'
+        """
+        if self.sign == self.get_exaltation_sign():
+            return 'exalted'
+        elif self.sign == self.get_moolatrikona_sign():
+            return 'moolatrikona'
+        elif self.sign == self.get_own_sign():
+            return 'own'
+        elif self.sign == self.get_debilitation_sign():
+            return 'debilitated'
+        else:
+            return 'neutral'
+
+    def is_benefic(self):
+        """
+        Check if this planet is a natural benefic.
+
+        Returns:
+            bool: True if planet is benefic (Jupiter, Venus, Mercury, Moon)
+        """
+        return self.name in ['JU', 'VE', 'ME', 'MO']
+
+    def is_malefic(self):
+        """
+        Check if this planet is a natural malefic.
+
+        Returns:
+            bool: True if planet is malefic (Saturn, Mars, Sun, Rahu, Ketu)
+        """
+        return self.name in ['SA', 'MA', 'SU', 'RA', 'KE']
+
+    def is_exalted(self):
+        """Check if planet is in exaltation."""
+        return self.sign == self.get_exaltation_sign()
+
+    def is_debilitated(self):
+        """Check if planet is in debilitation."""
+        return self.sign == self.get_debilitation_sign()
+
+    def is_in_own_sign(self):
+        """Check if planet is in its own sign."""
+        own_signs = OWN_SIGNS.get(self.name, [])
+        if not isinstance(own_signs, list):
+            own_signs = [own_signs]
+        return self.sign in own_signs
+
+    def is_strong(self):
+        """
+        Determine if planet is strong based on dignity.
+
+        Returns:
+            bool: True if exalted, in moolatrikona, or in own sign
+        """
+        dignity = self.get_dignity()
+        return dignity in ['exalted', 'moolatrikona', 'own']
+
+    def get_degree_in_sign(self):
+        """
+        Get the degree position within the current sign (0-30).
+
+        Returns:
+            float: Degrees within sign (0.0 to 29.999...)
+        """
+        return self.longitude % 30

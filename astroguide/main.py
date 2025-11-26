@@ -2,7 +2,7 @@
 from datetime import datetime, timedelta
 import pytz
 from .chart import VedicChart
-from .interpretation import interpret_chart
+from .interpretations.chart_interpreter import interpret_chart
 from .drawing import draw_north_indian_chart, draw_south_indian_chart
 from .compatibility import calculate_compatibility
 from dotenv import load_dotenv

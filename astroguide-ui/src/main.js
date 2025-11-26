@@ -7,6 +7,7 @@ import './app.css'
 import Home from './views/Home.vue'
 import Chart from './views/Chart.vue'
 import Compatibility from './views/Compatibility.vue'
+import Agent from './views/Agent.vue'
 import About from './views/About.vue'
 
 // Router configuration
@@ -14,6 +15,7 @@ const routes = [
   { path: '/', name: 'Home', component: Home },
   { path: '/chart', name: 'Chart', component: Chart },
   { path: '/compatibility', name: 'Compatibility', component: Compatibility },
+  { path: '/agent', name: 'Agent', component: Agent },
   { path: '/about', name: 'About', component: About }
 ]
 

@@ -1,4 +1,5 @@
 from .utils import get_sign_name
+from .data.planet_constants import VARNA_MAP, VARNA_ORDER, VASYA_GROUPS, get_yoni_for_nakshatra
 
 
 def calculate_compatibility(chart1, chart2):
@@ -12,7 +13,8 @@ def calculate_compatibility(chart1, chart2):
             "nakshatra_compatibility": 0,
             "kuta_score": 0
         },
-        "detailed_analysis": {}
+        "detailed_analysis": {},
+        "ashtakoota": {}  # 8-fold Guna Milan scores
     }
 
     # Moon sign compatibility
@@ -31,32 +33,80 @@ def calculate_compatibility(chart1, chart2):
     mars_distance = abs(chart1.planets['MA'].sign - chart2.planets['MA'].sign)
     compatibility["aspects"]["mars_compatibility"] = (7 - min(mars_distance, 12 - mars_distance)) / 7 * 37
 
-    # Calculate overall score
-    compatibility["overall_score"] = sum(compatibility["aspects"].values())
-
-    # Generate description
-    if compatibility["overall_score"] >= 70:
-        compatibility["description"] = "This is a highly compatible match with strong potential for a harmonious relationship."
-    elif compatibility["overall_score"] >= 50:
-        compatibility["description"] = "This match shows good compatibility. There may be some challenges, but overall it's a positive pairing."
-    else:
-        compatibility["description"] = "This match may face significant challenges. Careful consideration and effort will be needed to overcome differences."
-
     # Nakshatra compatibility
     nakshatra_distance = abs(chart1.planets['MO'].nakshatra.index - chart2.planets['MO'].nakshatra.index)
     compatibility["aspects"]["nakshatra_compatibility"] = (13 - min(nakshatra_distance, 27 - nakshatra_distance)) / 13 * 10
 
-    # Kuta analysis (simplified version of the 10 Kuta system)
-    kuta_score = calculate_kuta_score(chart1, chart2)
-    compatibility["aspects"]["kuta_score"] = kuta_score
+    # Calculate Ashtakoota (8 Kutas) with proper scores and max values
+    ashtakoota = calculate_ashtakoota(chart1, chart2)
+    compatibility["ashtakoota"] = ashtakoota
+    compatibility["aspects"]["kuta_score"] = ashtakoota["total"]["score"]
 
-    # Calculate overall score
-    compatibility["overall_score"] = sum(compatibility["aspects"].values())
+    # Calculate overall score (use Ashtakoota total as primary)
+    compatibility["overall_score"] = ashtakoota["total"]["score"]
+
+    # Generate description based on Ashtakoota score
+    score = compatibility["overall_score"]
+    if score >= 27:
+        compatibility["description"] = "Excellent match! This is a highly compatible pairing with strong potential for a harmonious and fulfilling relationship."
+    elif score >= 18:
+        compatibility["description"] = "Good compatibility. This match shows positive potential with some areas that may need attention and understanding."
+    elif score >= 12:
+        compatibility["description"] = "Average compatibility. This relationship will require effort and compromise from both partners to thrive."
+    else:
+        compatibility["description"] = "Challenging match. Significant differences exist that will require considerable effort to overcome."
 
     # Detailed analysis
     compatibility["detailed_analysis"] = interpret_compatibility(compatibility)
 
     return compatibility
+
+
+def calculate_ashtakoota(chart1, chart2):
+    """
+    Calculate Ashtakoota (8-fold) Guna Milan scores.
+
+    Returns dict with each koota's score and max_score.
+    """
+    ashtakoota = {}
+
+    # 1. Varna Koota (1 point max) - Spiritual/ego compatibility
+    varna_score = calculate_varna_kuta(chart1, chart2)
+    ashtakoota["varna"] = {"score": varna_score, "max_score": 1}
+
+    # 2. Vashya Koota (2 points max) - Dominance/control
+    vashya_score = calculate_vasya_kuta(chart1, chart2) * 2
+    ashtakoota["vashya"] = {"score": vashya_score, "max_score": 2}
+
+    # 3. Tara Koota (3 points max) - Birth star compatibility
+    tara_score = calculate_tara_kuta(chart1, chart2) * 3
+    ashtakoota["tara"] = {"score": tara_score, "max_score": 3}
+
+    # 4. Yoni Koota (4 points max) - Sexual/physical compatibility
+    yoni_score = calculate_yoni_kuta(chart1, chart2) * 4
+    ashtakoota["yoni"] = {"score": yoni_score, "max_score": 4}
+
+    # 5. Graha Maitri (5 points max) - Planetary friendship
+    graha_score = calculate_graha_maitri(chart1, chart2)
+    ashtakoota["graha_maitri"] = {"score": graha_score, "max_score": 5}
+
+    # 6. Gana Koota (6 points max) - Temperament
+    gana_score = calculate_gana_kuta(chart1, chart2)
+    ashtakoota["gana"] = {"score": gana_score, "max_score": 6}
+
+    # 7. Bhakoot Koota (7 points max) - Love/emotional compatibility
+    bhakoot_score = calculate_bhakoot_kuta(chart1, chart2)
+    ashtakoota["bhakoot"] = {"score": bhakoot_score, "max_score": 7}
+
+    # 8. Nadi Koota (8 points max) - Health/progeny
+    nadi_score = calculate_nadi_kuta(chart1, chart2)
+    ashtakoota["nadi"] = {"score": nadi_score, "max_score": 8}
+
+    # Total
+    total_score = sum(k["score"] for k in ashtakoota.values())
+    ashtakoota["total"] = {"score": total_score, "max_score": 36}
+
+    return ashtakoota
 
 def calculate_kuta_score(chart1, chart2):
     # Simplified Kuta calculation (normally includes 10 factors)
@@ -69,20 +119,25 @@ def calculate_kuta_score(chart1, chart2):
 
 def calculate_varna_kuta(chart1, chart2):
     # Simplified Varna Kuta calculation
-    varna_order = {'Brahmin': 3, 'Kshatriya': 2, 'Vaishya': 1, 'Shudra': 0}
-    moon1_varna = varna_order[get_varna(chart1.planets['MO'].sign)]
-    moon2_varna = varna_order[get_varna(chart2.planets['MO'].sign)]
+    moon1_varna = VARNA_ORDER[VARNA_MAP[chart1.planets['MO'].sign]]
+    moon2_varna = VARNA_ORDER[VARNA_MAP[chart2.planets['MO'].sign]]
     return 1 if moon1_varna >= moon2_varna else 0
 
 def calculate_vasya_kuta(chart1, chart2):
     # Simplified Vasya Kuta calculation
-    vasya_groups = [
-        ['LEO', 'ARI'], ['CAN', 'SCO'], ['GEM', 'LIB'], ['TAU', 'CAP'],
-        ['VIR', 'AQU', 'PIS']
-    ]
     moon1_sign = get_sign_name(chart1.planets['MO'].sign)
     moon2_sign = get_sign_name(chart2.planets['MO'].sign)
-    return any(moon1_sign in group and moon2_sign in group for group in vasya_groups)
+
+    # Normalize to 3-letter codes for comparison
+    sign1_code = moon1_sign[:3].upper()
+    sign2_code = moon2_sign[:3].upper()
+
+    # Check if both signs are in same vasya group
+    for group in VASYA_GROUPS:
+        group_codes = [s[:3].upper() for s in group]
+        if sign1_code in group_codes and sign2_code in group_codes:
+            return 1
+    return 0
 
 def calculate_tara_kuta(chart1, chart2):
     # Simplified Tara Kuta calculation
@@ -94,21 +149,145 @@ def calculate_tara_kuta(chart1, chart2):
 
 def calculate_yoni_kuta(chart1, chart2):
     # Simplified Yoni Kuta calculation
-    yoni_animals = [
-        'Horse', 'Elephant', 'Sheep', 'Snake', 'Dog', 'Cat', 'Rat', 'Cow',
-        'Buffalo', 'Tiger', 'Hare', 'Monkey', 'Mongoose', 'Lion', 'Horse'
-    ]
-    yoni1 = yoni_animals[chart1.planets['MO'].nakshatra.index % 14]
-    yoni2 = yoni_animals[chart2.planets['MO'].nakshatra.index % 14]
+    yoni1 = get_yoni_for_nakshatra(chart1.planets['MO'].nakshatra.index)
+    yoni2 = get_yoni_for_nakshatra(chart2.planets['MO'].nakshatra.index)
     return 1 if yoni1 == yoni2 else 0
 
-def get_varna(sign):
-    varnas = {
-        1: 'Kshatriya', 2: 'Vaishya', 3: 'Vaishya', 4: 'Brahmin',
-        5: 'Kshatriya', 6: 'Vaishya', 7: 'Vaishya', 8: 'Kshatriya',
-        9: 'Brahmin', 10: 'Vaishya', 11: 'Shudra', 12: 'Brahmin'
+
+def calculate_graha_maitri(chart1, chart2):
+    """
+    Calculate Graha Maitri (planetary friendship) - 5 points max.
+    Based on the lords of the Moon signs.
+    """
+    # Sign lords
+    sign_lords = {
+        1: 'MA', 2: 'VE', 3: 'ME', 4: 'MO', 5: 'SU', 6: 'ME',
+        7: 'VE', 8: 'MA', 9: 'JU', 10: 'SA', 11: 'SA', 12: 'JU'
     }
-    return varnas[sign]
+
+    # Planetary friendships (simplified)
+    friendships = {
+        'SU': ['MO', 'MA', 'JU'],
+        'MO': ['SU', 'ME'],
+        'MA': ['SU', 'MO', 'JU'],
+        'ME': ['SU', 'VE'],
+        'JU': ['SU', 'MO', 'MA'],
+        'VE': ['ME', 'SA'],
+        'SA': ['ME', 'VE']
+    }
+
+    lord1 = sign_lords.get(chart1.planets['MO'].sign, 'SU')
+    lord2 = sign_lords.get(chart2.planets['MO'].sign, 'SU')
+
+    # Same lord = 5 points
+    if lord1 == lord2:
+        return 5
+
+    # Mutual friends = 4 points
+    if lord2 in friendships.get(lord1, []) and lord1 in friendships.get(lord2, []):
+        return 4
+
+    # One-sided friendship = 2 points
+    if lord2 in friendships.get(lord1, []) or lord1 in friendships.get(lord2, []):
+        return 2
+
+    # Neutral/enemies = 0 points
+    return 0
+
+
+def calculate_gana_kuta(chart1, chart2):
+    """
+    Calculate Gana Koota (temperament) - 6 points max.
+    Based on the nakshatra's Gana (Deva, Manushya, Rakshasa).
+    """
+    # Nakshatra Gana mapping (0-26 nakshatra index)
+    nakshatra_gana = {
+        # Deva (divine) nakshatras
+        0: 'Deva', 4: 'Deva', 6: 'Deva', 7: 'Deva', 8: 'Deva',
+        12: 'Deva', 13: 'Deva', 16: 'Deva', 21: 'Deva', 26: 'Deva',
+        # Manushya (human) nakshatras
+        1: 'Manushya', 3: 'Manushya', 5: 'Manushya', 10: 'Manushya',
+        11: 'Manushya', 14: 'Manushya', 19: 'Manushya', 20: 'Manushya',
+        # Rakshasa (demon) nakshatras
+        2: 'Rakshasa', 9: 'Rakshasa', 15: 'Rakshasa', 17: 'Rakshasa',
+        18: 'Rakshasa', 22: 'Rakshasa', 23: 'Rakshasa', 24: 'Rakshasa', 25: 'Rakshasa'
+    }
+
+    gana1 = nakshatra_gana.get(chart1.planets['MO'].nakshatra.index, 'Manushya')
+    gana2 = nakshatra_gana.get(chart2.planets['MO'].nakshatra.index, 'Manushya')
+
+    # Same Gana = 6 points
+    if gana1 == gana2:
+        return 6
+
+    # Deva-Manushya = 3 points
+    if (gana1 == 'Deva' and gana2 == 'Manushya') or (gana1 == 'Manushya' and gana2 == 'Deva'):
+        return 3
+
+    # Manushya-Rakshasa = 1 point
+    if (gana1 == 'Manushya' and gana2 == 'Rakshasa') or (gana1 == 'Rakshasa' and gana2 == 'Manushya'):
+        return 1
+
+    # Deva-Rakshasa = 0 points
+    return 0
+
+
+def calculate_bhakoot_kuta(chart1, chart2):
+    """
+    Calculate Bhakoot Koota (love/emotional) - 7 points max.
+    Based on the distance between Moon signs.
+    """
+    moon1_sign = chart1.planets['MO'].sign
+    moon2_sign = chart2.planets['MO'].sign
+
+    # Calculate distance (1-indexed signs)
+    distance = ((moon2_sign - moon1_sign) % 12) + 1
+
+    # Favorable combinations (2/12, 3/11, 4/10, 5/9, 6/8 relationships)
+    favorable = [2, 3, 4, 5, 6, 8, 9, 10, 11, 12]
+
+    # Inauspicious combinations (6/8 and 2/12 can be negative in some interpretations)
+    # but simplified version gives points for non-same signs
+    if distance == 1 or distance == 7:  # Same sign or 7th from
+        return 7
+    elif distance in [5, 9]:  # Trine relationship
+        return 7
+    elif distance in [2, 12]:
+        return 0  # 2/12 Bhakoot dosha
+    elif distance in [6, 8]:
+        return 0  # 6/8 Bhakoot dosha
+    else:
+        return 4  # Moderate compatibility
+
+
+def calculate_nadi_kuta(chart1, chart2):
+    """
+    Calculate Nadi Koota (health/progeny) - 8 points max.
+    Based on the nakshatra's Nadi (Aadi, Madhya, Antya).
+    """
+    # Nakshatra Nadi mapping
+    nakshatra_nadi = {
+        # Aadi (beginning) nakshatras
+        0: 'Aadi', 3: 'Aadi', 6: 'Aadi', 9: 'Aadi', 12: 'Aadi',
+        15: 'Aadi', 18: 'Aadi', 21: 'Aadi', 24: 'Aadi',
+        # Madhya (middle) nakshatras
+        1: 'Madhya', 4: 'Madhya', 7: 'Madhya', 10: 'Madhya', 13: 'Madhya',
+        16: 'Madhya', 19: 'Madhya', 22: 'Madhya', 25: 'Madhya',
+        # Antya (end) nakshatras
+        2: 'Antya', 5: 'Antya', 8: 'Antya', 11: 'Antya', 14: 'Antya',
+        17: 'Antya', 20: 'Antya', 23: 'Antya', 26: 'Antya'
+    }
+
+    nadi1 = nakshatra_nadi.get(chart1.planets['MO'].nakshatra.index, 'Madhya')
+    nadi2 = nakshatra_nadi.get(chart2.planets['MO'].nakshatra.index, 'Madhya')
+
+    # Different Nadi = 8 points (no Nadi dosha)
+    if nadi1 != nadi2:
+        return 8
+
+    # Same Nadi = 0 points (Nadi dosha - considered inauspicious)
+    return 0
+
 
 def interpret_compatibility(compatibility):
     interpretation = {}

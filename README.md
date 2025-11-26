@@ -18,11 +18,12 @@ A comprehensive Vedic astrology toolkit providing accurate birth chart calculati
 ### Installation
 
 ```bash
-# Install the library
-uv sync --all-extras
+# Install all dependencies (backend + frontend)
+make install
 
-# Or using pip
-pip install astroguide
+# Or install separately:
+uv sync              # Backend only
+cd astroguide-ui && npm install  # Frontend only
 ```
 
 ### Basic Usage
@@ -74,21 +75,71 @@ npm run dev
 # Access at: http://localhost:5173
 ```
 
+## Development
+
+### Quick Development with Makefile
+
+AstroGuide includes a comprehensive Makefile for easy development:
+
+```bash
+# See all available commands
+make help
+
+# Run both backend and frontend together
+make dev
+
+# Run backend only (port 8000)
+make backend
+
+# Run frontend only (port 5173)
+make frontend
+
+# Run with tmux (split panes)
+make dev-tmux
+
+# Run tests
+make test
+make test-coverage
+
+# Code quality
+make lint
+make format
+make clean
+
+# Production builds
+make build-frontend
+make backend-prod
+```
+
+**Available URLs:**
+- Backend API: http://localhost:8000
+- API Documentation: http://localhost:8000/docs
+- Frontend UI: http://localhost:5173
+
 ## Architecture
 
 ```
 ┌─────────────────────────────────────────────────┐
-│                  Web UI (Svelte)                │
+│              Web UI (Vue 3 + Tailwind)          │
 ├─────────────────────────────────────────────────┤
-│              Web API (FastAPI)                  │
+│          Web API (FastAPI + Services)           │
 ├─────────────────────────────────────────────────┤
 │               CLI Application                   │
 ├─────────────────────────────────────────────────┤
-│              Core Library (Python)              │
+│       Core Library (Python + ChartBuilder)      │
 ├─────────────────────────────────────────────────┤
 │            Swiss Ephemeris (C Library)          │
 └─────────────────────────────────────────────────┘
 ```
+
+### Layered Architecture
+
+- **Data Layer**: Zodiac, nakshatra, and planet constant definitions
+- **Calculation Layer**: Pure calculation functions (dashas, strength, transits)
+- **Domain Layer**: Chart, Planet, and House models with behavior
+- **Service Layer**: Business logic and response formatting
+- **API Layer**: FastAPI endpoints with validation
+- **UI Layer**: Vue 3 Composition API with Tailwind CSS
 
 ## Supported Calculations
 

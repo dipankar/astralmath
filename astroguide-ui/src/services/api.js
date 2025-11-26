@@ -2,7 +2,7 @@ import axios from 'axios'
 
 // Create axios instance with base configuration
 const api = axios.create({
-  baseURL: 'http://localhost:8000',
+  baseURL: 'http://localhost:8001',
   timeout: 30000,
   headers: {
     'Content-Type': 'application/json'
@@ -53,6 +53,16 @@ export const astroAPI = {
     return await api.post('/chart', birthData)
   },
 
+  // Get chart interpretation
+  async getChartInterpretation(birthData) {
+    return await api.post('/chart/interpretation', birthData)
+  },
+
+  // Get detailed planet information
+  async getPlanetDetails(birthData) {
+    return await api.post('/planets/detail', birthData)
+  },
+
   // Calculate compatibility
   async calculateCompatibility(person1, person2) {
     return await api.post('/compatibility', {
@@ -61,14 +71,66 @@ export const astroAPI = {
     })
   },
 
+  // Get Ashtakavarga analysis
+  async getAshtakavarga(birthData) {
+    return await api.post('/ashtakavarga', birthData)
+  },
+
+  // Get Jaimini analysis
+  async getJaiminiAnalysis(birthData) {
+    return await api.post('/jaimini', birthData)
+  },
+
+  // Get Shadbala (planetary strength)
+  async getShadbala(birthData) {
+    return await api.post('/shadbala', birthData)
+  },
+
+  // Get transit analysis
+  async getTransits(birthData, futureDate) {
+    return await api.post('/transits', { ...birthData, future_date: futureDate })
+  },
+
   // Get current planetary positions
   async getCurrentPositions(latitude, longitude) {
     return await api.get(`/planets/current?lat=${latitude}&lon=${longitude}`)
   },
 
-  // Get transit analysis
-  async getTransits(birthData) {
-    return await api.post('/transits', birthData)
+  // Get LLM expert interpretation
+  async getExpertInterpretation(birthData, query) {
+    return await api.post('/expert/interpret', { birth_data: birthData, query })
+  },
+
+  // Agent API methods
+
+  // Get available agent personas
+  async getAgentPersonas() {
+    return await api.get('/agent/personas')
+  },
+
+  // Create a new agent session
+  async createAgentSession(birthData, personaId = 'modern') {
+    return await api.post('/agent/session', {
+      birth_data: birthData,
+      persona_id: personaId
+    })
+  },
+
+  // Send a chat message to the agent
+  async agentChat(sessionToken, message, conversationHistory = [], useFullPipeline = true) {
+    return await api.post('/agent/chat', {
+      session_token: sessionToken,
+      message: message,
+      conversation_history: conversationHistory,
+      use_full_pipeline: useFullPipeline
+    })
+  },
+
+  // Validate agent session
+  async validateAgentSession(sessionToken) {
+    return await api.post('/agent/session/validate', {
+      session_token: sessionToken
+    })
   }
 }
 

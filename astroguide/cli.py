@@ -74,10 +74,6 @@ def compatibility_command(args):
     except Exception as e:
         print(f"Error calculating compatibility: {str(e)}")
 
-def version_command(args):
-    """Show the version of AstroGuide."""
-    print(f"AstroGuide v{__version__}")
-
 def main():
     parser = argparse.ArgumentParser(description="AstroGuide - Vedic Astrology Toolkit")
     parser.add_argument("-v", "--version", action="version", version=f"AstroGuide v{__version__}")

@@ -76,18 +76,30 @@ class TestAPIEndpoints:
 
         # Validate data structure
         assert isinstance(response["ascendant"], (int, float))
-        assert isinstance(response["planets"], list)
+        assert isinstance(response["planets"], dict)  # Now a dict for UI compatibility
         assert isinstance(response["houses"], list)
         assert isinstance(response["dashas"], list)
+        assert isinstance(response["yogas"], list)
 
         # Check we have all 9 planets
         expected_planets = ['SU', 'MO', 'MA', 'ME', 'JU', 'VE', 'SA', 'RA', 'KE']
-        planet_names = [p["name"] for p in response["planets"]]
         for planet in expected_planets:
-            assert planet in planet_names
+            assert planet in response["planets"]
+            # Verify planet data structure
+            planet_data = response["planets"][planet]
+            assert "sign" in planet_data
+            assert "house" in planet_data
+            assert "nakshatra" in planet_data
+            assert "longitude" in planet_data
 
         # Check we have 12 houses
         assert len(response["houses"]) == 12
+
+        # Check dashas have correct field names
+        if response["dashas"]:
+            assert "planet" in response["dashas"][0]
+            assert "start_date" in response["dashas"][0]
+            assert "end_date" in response["dashas"][0]
 
     def test_compatibility_endpoint(self, client):
         """Test the compatibility calculation endpoint."""
@@ -95,12 +107,16 @@ class TestAPIEndpoints:
         assert resp.status_code == 200
         response = resp.json()
 
-        # Check required fields in response
-        assert "score" in response
+        # Check required fields in response (UI compatibility)
+        assert "total_score" in response
+        assert "score" in response  # Backward compatibility
         assert "details" in response
+        assert "detailed_scores" in response
 
         # Validate compatibility score
+        assert isinstance(response["total_score"], (int, float))
         assert isinstance(response["score"], (int, float))
+        assert isinstance(response["detailed_scores"], dict)
 
     def test_chart_endpoint_invalid_data(self, client):
         """Test chart endpoint with invalid data."""

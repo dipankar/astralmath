@@ -1,3 +1,5 @@
+from .data.planet_constants import KARAKA_NAMES
+
 class JaiminiChart:
     def __init__(self, vedic_chart):
         self.vedic_chart = vedic_chart
@@ -12,14 +14,12 @@ class JaiminiChart:
             key=lambda x: x.longitude,
             reverse=True
         )
-        
+
         karakas = {}
-        karaka_names = ['Atmakaraka', 'Amatyakaraka', 'Bhratrukaraka', 'Matrukaraka', 'Pitrukaraka', 'Putrakaraka', 'Gnatikaraka']
-        
         for i, planet in enumerate(sorted_planets):
-            if i < len(karaka_names):
-                karakas[karaka_names[i]] = planet.name
-        
+            if i < len(KARAKA_NAMES):
+                karakas[KARAKA_NAMES[i]] = planet.name
+
         return karakas
 
     def calculate_pada_lagna(self):
@@ -38,9 +38,7 @@ class JaiminiChart:
 
     @staticmethod
     def get_sign_lord(longitude):
-        sign = int(longitude / 30) + 1
-        lords = {
-            1: 'MA', 2: 'VE', 3: 'ME', 4: 'MO', 5: 'SU', 6: 'ME',
-            7: 'VE', 8: 'MA', 9: 'JU', 10: 'SA', 11: 'SA', 12: 'JU'
-        }
-        return lords[sign]
+        """Get the ruling planet of a sign from longitude."""
+        from .data.zodiac import get_sign_from_longitude, get_sign_ruler
+        sign = get_sign_from_longitude(longitude)
+        return get_sign_ruler(sign)

@@ -109,6 +109,7 @@ const navigationItems = [
   { path: '/', name: 'Home', icon: '🏠' },
   { path: '/chart', name: 'Birth Chart', icon: '⭐' },
   { path: '/compatibility', name: 'Compatibility', icon: '💕' },
+  { path: '/agent', name: 'Astrologers', icon: '🔮' },
   { path: '/about', name: 'About', icon: 'ℹ️' }
 ]
 

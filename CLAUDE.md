@@ -12,10 +12,36 @@ AstroGuide is a comprehensive Vedic astrology toolkit with four main components:
 
 ## Development Commands
 
-### Python Backend
+**🚀 Quick Start with Makefile:**
+```bash
+# See all available commands
+make help
+
+# Install all dependencies (backend + frontend)
+make install
+
+# Run both backend and frontend in development mode
+make dev
+
+# Run backend only (port 8000)
+make backend
+
+# Run frontend only (port 5173)
+make frontend
+
+# Run tests
+make test
+
+# Run with tmux (separate panes)
+make dev-tmux
+```
+
+### Manual Commands (without Makefile)
+
+#### Python Backend
 ```bash
 # Install dependencies
-uv sync --all-extras
+uv sync
 
 # Run CLI commands
 uv run astroguide chart --year 1990 --month 5 --day 15 --hour 14 --minute 30 --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
@@ -23,27 +49,27 @@ uv run astroguide planets [same args]
 uv run astroguide compatibility [args for two people]
 
 # Start web API server
-uv run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
+uv run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000 --reload
 
 # Run tests
 uv run pytest
 uv run pytest tests/test_specific.py  # single test file
 uv run pytest -k "test_function_name"  # specific test
+uv run pytest --cov=astroguide  # with coverage
 
 # Code quality
 uv run black astroguide/  # format code
-uv run flake8 astroguide/  # linting
-uv run mypy astroguide/   # type checking
+uv run ruff check astroguide/  # linting
 ```
 
-### Vue Frontend
+#### Vue Frontend
 ```bash
 cd astroguide-ui
 
 # Install dependencies
 npm install
 
-# Development server
+# Development server (port 5173)
 npm run dev
 
 # Production build
@@ -56,18 +82,43 @@ npm run lint
 
 ## Architecture Overview
 
-### Core Library Architecture
-- **VedicChart** (`chart.py`) - Central orchestrator class that coordinates all calculations
-- **Calculation Modules** - Each astrological component has its own module:
-  - `planets.py` - Planetary positions using Swiss Ephemeris
-  - `houses.py` - House calculations (Placidus system)
-  - `nakshatras.py` - 27 lunar mansions with pada divisions
-  - `aspects.py` - Planetary aspects and relationships
-  - `dashas.py` - Vimshottari dasha system
-  - `yoga.py` - Planetary combination detection
-  - `compatibility.py` - Guna Milan relationship analysis
-- **Swiss Ephemeris Integration** - Uses `pyswisseph` for astronomical precision
-- **AI Integration** (`llm_interface.py`) - OpenAI GPT for chart interpretations
+### Core Library Architecture (Refactored)
+The codebase follows a clean, layered architecture:
+
+**Data Layer** (`astroguide/data/`)
+- `zodiac.py` - Zodiac sign definitions, rulers, exaltations
+- `nakshatras_data.py` - 27 nakshatras with attributes
+- `planet_constants.py` - Dasha years, compatibility constants
+
+**Calculation Layer** (`astroguide/calculations/`)
+- `dasha.py` - Vimshottari dasha calculation
+- `ashtakavarga.py` - Ashtakavarga points
+- `transits.py` - Transit calculations and interpretations
+- `strength.py` - Shadbala (planetary strength)
+- `chakra.py` - Sarvatobhadra chakra
+
+**Interpretation Layer** (`astroguide/interpretations/`)
+- `chart_interpreter.py` - Text interpretations for charts and planets
+
+**Service Layer** (`astroguide/services/`)
+- `chart_service.py` - Business logic for chart operations
+- `response_formatters.py` - Format domain objects for API responses
+
+**Domain Models**
+- `chart.py` - VedicChart orchestrator (uses ChartBuilder)
+- `chart_builder.py` - Builder pattern for flexible chart creation
+- `planets.py` - Planet class with behavior methods
+- `houses.py` - House class with behavior methods
+- `nakshatras.py` - Nakshatra definitions
+- `aspects.py` - Planetary aspects
+- `yoga.py` - Yoga detection
+- `compatibility.py` - Guna Milan calculations
+
+**Supporting Components**
+- Swiss Ephemeris Integration via `pyswisseph`
+- AI Integration (`llm_interface.py`) - OpenAI GPT interpretations
+- CLI (`cli.py`) - Command-line interface
+- Web API (`web.py`) - FastAPI REST endpoints
 
 ### Data Flow
 1. Input: Birth date/time/location → Julian Day calculation
@@ -77,14 +128,21 @@ npm run lint
 5. Output: Complete VedicChart object
 
 ### Web API Structure
-- **FastAPI Application** (`web.py`) - RESTful endpoints
+- **FastAPI Application** (`web.py`) - RESTful endpoints with service layer
 - **Pydantic Models** - Request/response validation
+- **Service Layer Integration** - Uses ChartService and response formatters
 - **CORS Enabled** - Frontend integration
 - **Key Endpoints**:
-  - `POST /chart` - Generate birth chart
-  - `POST /compatibility` - Calculate compatibility
-  - `GET /planets/current` - Real-time planetary positions
+  - `POST /chart` - Generate birth chart (returns planets as dict for UI)
+  - `POST /compatibility` - Calculate compatibility (Guna Milan scores)
+  - `POST /chart/interpretation` - Get detailed chart interpretation
+  - `POST /planets/detail` - Get detailed planet information
   - `GET /health` - Service health check
+
+**API Response Format:**
+- `/chart` returns planets as object: `{SU: {...}, MO: {...}}` for easy UI access
+- `/compatibility` includes `total_score` and `detailed_scores` for UI components
+- All dashas use `start_date` and `end_date` fields (UI compatibility)
 
 ### Vue 3 Frontend Architecture
 - **Composition API** - Modern Vue 3 reactive patterns

@@ -65,8 +65,8 @@ class TestChartGeneration:
 
         chart = VedicChart(date, lat, lon, 'Asia/Kolkata')
 
-        assert chart.dashas is not None
-        assert len(chart.dashas) > 0
+        assert chart.vimshottari_dasha is not None
+        assert len(chart.vimshottari_dasha) > 0
 
     def test_yoga_detection(self):
         """Test yoga detection."""
@@ -106,4 +106,4 @@ if __name__ == "__main__":
 
     print(f"\nNumber of detected yogas: {len(chart.yogas)}")
     print(f"Number of aspects: {len(chart.aspects)}")
-    print(f"Number of dasha periods: {len(chart.dashas)}")
+    print(f"Number of dasha periods: {len(chart.vimshottari_dasha)}")
