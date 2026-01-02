@@ -1,4 +1,4 @@
-.PHONY: help install install-backend install-frontend backend frontend dev test clean lint format
+.PHONY: help install install-backend install-frontend backend frontend dev test clean lint format docs docs-serve docs-build
 
 # Colors for output
 BLUE := \033[0;34m
@@ -100,6 +100,22 @@ health-check: ## Check if backend is running
 api-docs: ## Open API documentation in browser
 	@echo "$(BLUE)Opening API docs at http://localhost:8001/docs$(NC)"
 	@open http://localhost:8001/docs || xdg-open http://localhost:8001/docs || echo "Please open http://localhost:8001/docs in your browser"
+
+docs: docs-serve ## Alias for docs-serve
+
+docs-install: ## Install documentation dependencies
+	@echo "$(BLUE)Installing documentation dependencies...$(NC)"
+	@uv sync --extra docs
+	@echo "$(GREEN)✓ Documentation dependencies installed$(NC)"
+
+docs-serve: ## Serve documentation locally (http://localhost:8003)
+	@echo "$(BLUE)Serving documentation at http://localhost:8003$(NC)"
+	@cd documentation && uv run mkdocs serve -a localhost:8003
+
+docs-build: ## Build documentation for deployment
+	@echo "$(BLUE)Building documentation...$(NC)"
+	@cd documentation && uv run mkdocs build
+	@echo "$(GREEN)✓ Documentation built in documentation/site/$(NC)"
 
 # Default target
 .DEFAULT_GOAL := help

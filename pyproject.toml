@@ -35,6 +35,12 @@ dev = [
     "flake8>=7.1.1",
     "mypy>=1.11.1",
 ]
+docs = [
+    "mkdocs>=1.5.0",
+    "mkdocs-material>=9.5.0",
+    "mkdocstrings[python]>=0.24.0",
+    "pymdown-extensions>=10.0",
+]
 
 [project.scripts]
 astroguide = "astroguide.cli:main"
