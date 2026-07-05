@@ -10,7 +10,7 @@ import os
 # Add parent directory to path for imports
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from astroguide import VedicChart
+from astralmath import VedicChart
 
 
 class TestChartGeneration:

@@ -1,11 +1,11 @@
 # Calculations Module
 
-AstroGuide's calculation modules provide pure functions for various astrological calculations.
+AstralMath's calculation modules provide pure functions for various astrological calculations.
 
 ## Module Overview
 
 ```
-astroguide/calculations/
+astralmath/calculations/
 ├── dasha.py         # Vimshottari dasha calculations
 ├── ashtakavarga.py  # Ashtakavarga point system
 ├── transits.py      # Transit calculations
@@ -20,7 +20,7 @@ astroguide/calculations/
 Calculate Vimshottari dasha periods from Moon's nakshatra.
 
 ```python
-from astroguide.calculations.dasha import calculate_vimshottari_dasha
+from astralmath.calculations.dasha import calculate_vimshottari_dasha
 
 dashas = calculate_vimshottari_dasha(
     moon_longitude=123.45,
@@ -36,7 +36,7 @@ for dasha in dashas:
 Get the current dasha/antardasha for a given date.
 
 ```python
-from astroguide.calculations.dasha import get_current_dasha
+from astralmath.calculations.dasha import get_current_dasha
 
 current = get_current_dasha(
     moon_longitude=123.45,
@@ -73,7 +73,7 @@ DASHA_SEQUENCE = ['KE', 'VE', 'SU', 'MO', 'MA', 'RA', 'JU', 'SA', 'ME']
 Calculate benefic points for each planet across all houses.
 
 ```python
-from astroguide.calculations.ashtakavarga import calculate_ashtakavarga
+from astralmath.calculations.ashtakavarga import calculate_ashtakavarga
 
 # Pass planet positions as dictionary
 positions = {
@@ -94,7 +94,7 @@ for planet, points in ashtakavarga.items():
 Get total points for each house.
 
 ```python
-from astroguide.calculations.ashtakavarga import calculate_sarvashtakavarga
+from astralmath.calculations.ashtakavarga import calculate_sarvashtakavarga
 
 sarva = calculate_sarvashtakavarga(ashtakavarga)
 for house, points in enumerate(sarva, 1):
@@ -108,7 +108,7 @@ for house, points in enumerate(sarva, 1):
 Calculate the six-fold strength of planets.
 
 ```python
-from astroguide.calculations.strength import calculate_shadbala
+from astralmath.calculations.strength import calculate_shadbala
 
 shadbala = calculate_shadbala(
     planets=chart.planets,
@@ -130,7 +130,7 @@ for planet, strength in shadbala.items():
 6. **Drik Bala** - Aspectual strength
 
 ```python
-from astroguide.calculations.strength import (
+from astralmath.calculations.strength import (
     calculate_sthana_bala,
     calculate_dig_bala,
     calculate_kala_bala,
@@ -145,7 +145,7 @@ from astroguide.calculations.strength import (
 Calculate current planetary transits.
 
 ```python
-from astroguide.calculations.transits import calculate_transits
+from astralmath.calculations.transits import calculate_transits
 
 transits = calculate_transits(
     target_date=datetime.now(),
@@ -162,7 +162,7 @@ for planet, data in transits.items():
 Analyze transit effects on natal chart.
 
 ```python
-from astroguide.calculations.transits import analyze_transit_effects
+from astralmath.calculations.transits import analyze_transit_effects
 
 effects = analyze_transit_effects(
     natal_chart=chart,
@@ -180,7 +180,7 @@ for effect in effects:
 Calculate Sarvatobhadra chakra positions.
 
 ```python
-from astroguide.calculations.chakra import calculate_sarvatobhadra
+from astralmath.calculations.chakra import calculate_sarvatobhadra
 
 chakra = calculate_sarvatobhadra(chart)
 
@@ -194,7 +194,7 @@ print(f"Malefic positions: {chakra['malefic']}")
 ### Coordinate Conversion
 
 ```python
-from astroguide.calculations.utils import (
+from astralmath.calculations.utils import (
     longitude_to_sign,
     longitude_to_nakshatra,
     dms_to_decimal
@@ -213,7 +213,7 @@ decimal = dms_to_decimal(28, 36, 50)  # Returns 28.6139
 ### Julian Day Calculations
 
 ```python
-from astroguide.calculations.utils import (
+from astralmath.calculations.utils import (
     datetime_to_julian,
     julian_to_datetime
 )
@@ -230,7 +230,7 @@ dt = julian_to_datetime(jd)
 Calculation functions raise standard exceptions:
 
 ```python
-from astroguide.calculations.dasha import calculate_vimshottari_dasha
+from astralmath.calculations.dasha import calculate_vimshottari_dasha
 
 try:
     dashas = calculate_vimshottari_dasha(moon_longitude, birth_date)

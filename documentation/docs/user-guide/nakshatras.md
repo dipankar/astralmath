@@ -37,7 +37,7 @@ Nakshatras are the 27 lunar mansions in Vedic astrology. Each nakshatra spans 13
 ## Accessing Nakshatra Data
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 
 chart = VedicChart(birth_time, lat, lon, timezone)
 
@@ -131,7 +131,7 @@ print(f"Nakshatra lord: {moon_nakshatra.ruler}")
 Nakshatras are crucial in compatibility analysis:
 
 ```python
-from astroguide import calculate_compatibility
+from astralmath import calculate_compatibility
 
 compatibility = calculate_compatibility(chart1, chart2)
 

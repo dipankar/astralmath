@@ -1,6 +1,6 @@
-# Contributing to AstroGuide
+# Contributing to AstralMath
 
-Thank you for your interest in contributing to AstroGuide! This guide will help you get started.
+Thank you for your interest in contributing to AstralMath! This guide will help you get started.
 
 ## Ways to Contribute
 
@@ -16,8 +16,8 @@ Thank you for your interest in contributing to AstroGuide! This guide will help 
 
 ```bash
 # Fork on GitHub, then clone your fork
-git clone https://github.com/YOUR_USERNAME/astroguide.git
-cd astroguide
+git clone https://github.com/YOUR_USERNAME/astralmath.git
+cd astralmath
 ```
 
 ### 2. Install Dependencies
@@ -27,7 +27,7 @@ cd astroguide
 uv sync --all-extras
 
 # Frontend (optional)
-cd astroguide-ui
+cd astralmath-ui
 npm install
 cd ..
 ```
@@ -52,10 +52,10 @@ git checkout -b fix/bug-description
 
 ```bash
 # Format code
-uv run black astroguide/
+uv run black astralmath/
 
 # Run linter
-uv run ruff check astroguide/
+uv run ruff check astralmath/
 ```
 
 ### Example Code Style
@@ -107,7 +107,7 @@ uv run pytest
 uv run pytest tests/test_chart.py
 
 # With coverage
-uv run pytest --cov=astroguide
+uv run pytest --cov=astralmath
 ```
 
 ### Write Tests
@@ -117,7 +117,7 @@ Add tests for new functionality in `tests/`:
 ```python
 # tests/test_new_feature.py
 import pytest
-from astroguide import VedicChart
+from astralmath import VedicChart
 
 
 def test_new_feature():
@@ -213,14 +213,14 @@ How was this tested?
 ## Project Structure
 
 ```
-astroguide/
-├── astroguide/           # Python package
+astralmath/
+├── astralmath/           # Python package
 │   ├── calculations/     # Pure calculation functions
 │   ├── data/            # Static data definitions
 │   ├── interpretations/ # Text interpretation
 │   ├── services/        # Business logic
 │   └── ...
-├── astroguide-ui/       # Vue 3 frontend
+├── astralmath-ui/       # Vue 3 frontend
 ├── tests/               # Test files
 ├── docs/                # Internal documentation
 └── documentation/       # MkDocs user documentation
@@ -230,7 +230,7 @@ astroguide/
 
 - **Questions**: Open a GitHub Discussion
 - **Bugs**: Open an Issue
-- **Chat**: [GitHub Discussions](https://github.com/yourusername/astroguide/discussions)
+- **Chat**: [GitHub Discussions](https://github.com/yourusername/astralmath/discussions)
 
 ## Code of Conduct
 
@@ -246,4 +246,4 @@ Contributors are recognized in:
 - Release notes
 - Project documentation
 
-Thank you for contributing to AstroGuide!
+Thank you for contributing to AstralMath!

@@ -21,7 +21,7 @@
                 <span class="text-white font-bold text-sm">⭐</span>
               </div>
               <h1 class="text-xl font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent">
-                AstroGuide
+                AstralMath
               </h1>
             </div>
           </div>
@@ -40,7 +40,7 @@
 
             <!-- GitHub Link -->
             <a
-              href="https://github.com/yourusername/astroguide"
+              href="https://github.com/yourusername/astralmath"
               target="_blank"
               class="btn btn-sm variant-ghost-surface"
               title="View on GitHub"

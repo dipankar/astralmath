@@ -1,21 +1,21 @@
 # Python Library
 
-AstroGuide's Python library provides full access to all Vedic astrology calculations for integration into your applications.
+AstralMath's Python library provides full access to all Vedic astrology calculations for integration into your applications.
 
 ## Installation
 
 ```bash
 # Using uv (recommended)
-uv add astroguide
+uv add astralmath
 
 # Using pip
-pip install astroguide
+pip install astralmath
 ```
 
 ## Quick Start
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 from datetime import datetime
 import pytz
 
@@ -41,7 +41,7 @@ print(f"Ascendant: {chart.ascendant:.2f}°")
 The main class for generating birth charts:
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 
 chart = VedicChart(
     date=birth_time,      # datetime with timezone
@@ -119,7 +119,7 @@ moon_nakshatra.pada    # 2 (quarter 1-4)
 Calculate relationship compatibility:
 
 ```python
-from astroguide import calculate_compatibility
+from astralmath import calculate_compatibility
 
 # Create two charts
 chart1 = VedicChart(birth_time1, lat1, lon1, tz1)
@@ -141,7 +141,7 @@ for kuta, score in result['detailed_scores'].items():
 Generate chart images:
 
 ```python
-from astroguide import draw_north_indian_chart, draw_south_indian_chart
+from astralmath import draw_north_indian_chart, draw_south_indian_chart
 
 # North Indian style
 draw_north_indian_chart(chart, 'north_chart.png')
@@ -155,7 +155,7 @@ draw_south_indian_chart(chart, 'south_chart.png')
 Get AI-powered chart analysis:
 
 ```python
-from astroguide import interpret_chart
+from astralmath import interpret_chart
 import os
 
 # Ensure OPENAI_API_KEY is set
@@ -173,7 +173,7 @@ print(interpretation['career'])
 For advanced use cases, use the builder pattern:
 
 ```python
-from astroguide.chart_builder import ChartBuilder
+from astralmath.chart_builder import ChartBuilder
 
 chart = (ChartBuilder()
     .set_datetime(birth_time)
@@ -202,7 +202,7 @@ dt = dt.astimezone(pytz.timezone('Asia/Kolkata'))
 ## Complete Example
 
 ```python
-from astroguide import VedicChart, calculate_compatibility
+from astralmath import VedicChart, calculate_compatibility
 from datetime import datetime
 import pytz
 
@@ -246,7 +246,7 @@ chart = analyze_chart(1990, 5, 15, 14, 30, 28.6139, 77.2090, 'Asia/Kolkata')
 ## Error Handling
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 
 try:
     chart = VedicChart(birth_time, lat, lon, timezone)

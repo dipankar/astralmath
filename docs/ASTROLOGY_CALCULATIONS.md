@@ -1,8 +1,8 @@
-# AstroGuide Astrology Calculations Documentation
+# AstralMath Astrology Calculations Documentation
 
 ## Overview
 
-AstroGuide implements a comprehensive Vedic astrology calculation system using the Swiss Ephemeris for astronomical accuracy. This document details all astrological calculations, formulas, and interpretations used in the system.
+AstralMath implements a comprehensive Vedic astrology calculation system using the Swiss Ephemeris for astronomical accuracy. This document details all astrological calculations, formulas, and interpretations used in the system.
 
 ## Core Astronomical Calculations
 
@@ -320,4 +320,4 @@ Total: 36 points
 5. Saravali
 6. Modern Vedic Astrology texts
 
-This documentation provides the theoretical foundation and practical implementation details for all astrological calculations in AstroGuide.
+This documentation provides the theoretical foundation and practical implementation details for all astrological calculations in AstralMath.

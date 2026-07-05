@@ -7,7 +7,7 @@ The `House` class represents a house (bhava) in the birth chart.
 Houses are accessed through a `VedicChart` object:
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 
 chart = VedicChart(birth_time, lat, lon, timezone)
 
@@ -153,7 +153,7 @@ print(f"1st house lord: {lord}")
 ## Example: House Analysis
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 
 chart = VedicChart(birth_time, lat, lon, timezone)
 

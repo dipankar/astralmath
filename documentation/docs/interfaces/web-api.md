@@ -1,6 +1,6 @@
 # Web API
 
-AstroGuide provides a RESTful API built with FastAPI for web and mobile applications.
+AstralMath provides a RESTful API built with FastAPI for web and mobile applications.
 
 ## Quick Start
 
@@ -8,7 +8,7 @@ AstroGuide provides a RESTful API built with FastAPI for web and mobile applicat
 
 ```bash
 # Development mode
-uv run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000 --reload
+uv run uvicorn astralmath.web:app --host 0.0.0.0 --port 8000 --reload
 
 # Or using make
 make backend
@@ -324,7 +324,7 @@ No authentication is required by default. For production deployments, implement 
 ### Using Gunicorn
 
 ```bash
-uv run gunicorn astroguide.web:app \
+uv run gunicorn astralmath.web:app \
   -w 4 \
   -k uvicorn.workers.UvicornWorker \
   --bind 0.0.0.0:8000

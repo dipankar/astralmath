@@ -1,8 +1,8 @@
 import argparse
 from datetime import datetime
 import pytz
-from astroguide import VedicChart, calculate_compatibility
-from astroguide import draw_north_indian_chart, draw_south_indian_chart
+from astralmath import VedicChart, calculate_compatibility
+from astralmath import draw_north_indian_chart, draw_south_indian_chart
 
 __version__ = "0.1.0"
 
@@ -75,8 +75,8 @@ def compatibility_command(args):
         print(f"Error calculating compatibility: {str(e)}")
 
 def main():
-    parser = argparse.ArgumentParser(description="AstroGuide - Vedic Astrology Toolkit")
-    parser.add_argument("-v", "--version", action="version", version=f"AstroGuide v{__version__}")
+    parser = argparse.ArgumentParser(description="AstralMath - Vedic Astrology Toolkit")
+    parser.add_argument("-v", "--version", action="version", version=f"AstralMath v{__version__}")
     subparsers = parser.add_subparsers(help="Available commands", dest="command")
 
     # Chart command

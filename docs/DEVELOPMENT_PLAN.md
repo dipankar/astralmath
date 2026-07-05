@@ -1,6 +1,6 @@
-# AstroGuide - Detailed Development Plan
+# AstralMath - Detailed Development Plan
 
-This document provides a more detailed breakdown of the implementation steps for transforming AstroGuide into a complete Python package with CLI, FastAPI web service, and Svelte UI.
+This document provides a more detailed breakdown of the implementation steps for transforming AstralMath into a complete Python package with CLI, FastAPI web service, and Svelte UI.
 
 ## Phase 1: Core Library Development
 
@@ -33,16 +33,16 @@ This document provides a more detailed breakdown of the implementation steps for
 - [ ] Implement configuration file support
 
 ### 2.2. CLI Commands
-- [ ] `astroguide chart` - Generate birth chart
+- [ ] `astralmath chart` - Generate birth chart
   - [ ] Accept birth data as arguments or from a file
   - [ ] Support different output formats (JSON, text)
-- [ ] `astroguide dashas` - Calculate dasha periods
+- [ ] `astralmath dashas` - Calculate dasha periods
   - [ ] Show current and future dasha periods
-- [ ] `astroguide transits` - Calculate and interpret transits
+- [ ] `astralmath transits` - Calculate and interpret transits
   - [ ] Show transits for a specific date or date range
-- [ ] `astroguide compatibility` - Calculate compatibility between charts
+- [ ] `astralmath compatibility` - Calculate compatibility between charts
   - [ ] Accept two sets of birth data
-- [ ] `astroguide visualize` - Generate chart images
+- [ ] `astralmath visualize` - Generate chart images
   - [ ] Support North Indian and South Indian chart styles
   - [ ] Output to PNG or other image formats
 

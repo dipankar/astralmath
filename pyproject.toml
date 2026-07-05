@@ -1,5 +1,5 @@
 [project]
-name = "astroguide"
+name = "astralmath"
 version = "0.1.0"
 description = "A comprehensive Vedic astrology library with CLI, web API, and web UI"
 authors = [{ name = "Dipankar Sarkar", email = "me@dipankar.name" }]
@@ -43,11 +43,11 @@ docs = [
 ]
 
 [project.scripts]
-astroguide = "astroguide.cli:main"
+astralmath = "astralmath.cli:main"
 
 [project.urls]
-Repository = "https://github.com/yourusername/astroguide"
-Documentation = "https://github.com/yourusername/astroguide#readme"
+Repository = "https://github.com/yourusername/astralmath"
+Documentation = "https://github.com/yourusername/astralmath#readme"
 
 [build-system]
 requires = ["hatchling"]

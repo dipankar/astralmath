@@ -1,8 +1,8 @@
-# AstroGuide Vue UI - Complete Implementation Summary
+# AstralMath Vue UI - Complete Implementation Summary
 
 ## Overview
 
-The AstroGuide web interface has been completely rebuilt using modern Vue 3 technology with Skeleton UI and Tailwind CSS, providing a professional, responsive, and accessible user experience for Vedic astrology calculations.
+The AstralMath web interface has been completely rebuilt using modern Vue 3 technology with Skeleton UI and Tailwind CSS, providing a professional, responsive, and accessible user experience for Vedic astrology calculations.
 
 ## Technology Stack
 
@@ -33,7 +33,7 @@ src/
 ├── composables/         # Vue composition functions
 │   └── useNotifications.js # Toast notification system
 ├── services/            # External service integrations
-│   └── api.js          # AstroGuide API client with error handling
+│   └── api.js          # AstralMath API client with error handling
 ├── views/              # Page-level components
 │   ├── Home.vue        # Landing page with features overview
 │   ├── Chart.vue       # Birth chart generation interface
@@ -61,7 +61,7 @@ src/
 
 ### 2. Home Page (`/`)
 - **Hero Section**: Welcome message with clear call-to-action buttons
-- **Features Grid**: Visual overview of AstroGuide capabilities
+- **Features Grid**: Visual overview of AstralMath capabilities
 - **API Status Monitor**: Real-time connection status with health checks
 - **Quick Actions**: Sample chart generation and current planetary positions
 - **About Section**: Project information with technology highlights
@@ -94,7 +94,7 @@ src/
 - **Level Assessment**: Clear compatibility rating (Excellent/Good/Average/Poor)
 
 ### 5. About Page (`/about`)
-- **Project Overview**: Comprehensive information about AstroGuide
+- **Project Overview**: Comprehensive information about AstralMath
 - **Technology Stack**: Detailed breakdown of frontend and backend technologies
 - **Vedic Principles**: Explanation of traditional astrological methods
 - **Development Information**: Open source project details and links
@@ -234,6 +234,6 @@ npm run lint
 
 ## Conclusion
 
-The new Vue 3-based AstroGuide web interface represents a significant upgrade in user experience, accessibility, and technical sophistication. Built with modern web standards and best practices, it provides a professional-grade platform for Vedic astrology calculations while maintaining ease of use for both beginners and experts.
+The new Vue 3-based AstralMath web interface represents a significant upgrade in user experience, accessibility, and technical sophistication. Built with modern web standards and best practices, it provides a professional-grade platform for Vedic astrology calculations while maintaining ease of use for both beginners and experts.
 
 The combination of Vue 3's reactivity system, Skeleton UI's professional components, and Tailwind CSS's utility-first approach creates a maintainable, scalable, and beautiful user interface that honors the ancient wisdom of Vedic astrology through cutting-edge web technology.

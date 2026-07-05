@@ -1,4 +1,4 @@
-# AstroGuide
+# AstralMath
 
 A comprehensive Vedic astrology toolkit providing accurate birth chart calculations, interpretations, and multiple interfaces for astrological analysis.
 
@@ -23,13 +23,13 @@ make install
 
 # Or install separately:
 uv sync              # Backend only
-cd astroguide-ui && npm install  # Frontend only
+cd astralmath-ui && npm install  # Frontend only
 ```
 
 ### Basic Usage
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 from datetime import datetime
 import pytz
 
@@ -47,11 +47,11 @@ print(f"Moon in {chart.planets['MO'].nakshatra.name} nakshatra")
 
 ```bash
 # Generate a chart
-astroguide chart --year 1990 --month 5 --day 15 --hour 14 --minute 30 \
+astralmath chart --year 1990 --month 5 --day 15 --hour 14 --minute 30 \
   --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
 
 # Show planetary positions
-astroguide planets --year 1990 --month 5 --day 15 --hour 14 --minute 30 \
+astralmath planets --year 1990 --month 5 --day 15 --hour 14 --minute 30 \
   --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
 ```
 
@@ -59,7 +59,7 @@ astroguide planets --year 1990 --month 5 --day 15 --hour 14 --minute 30 \
 
 ```bash
 # Start the API server
-uv run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
+uv run uvicorn astralmath.web:app --host 0.0.0.0 --port 8000
 
 # API documentation available at: http://localhost:8000/docs
 ```
@@ -68,7 +68,7 @@ uv run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
 
 ```bash
 # Start the web UI
-cd astroguide-ui
+cd astralmath-ui
 npm install
 npm run dev
 
@@ -79,7 +79,7 @@ npm run dev
 
 ### Quick Development with Makefile
 
-AstroGuide includes a comprehensive Makefile for easy development:
+AstralMath includes a comprehensive Makefile for easy development:
 
 ```bash
 # See all available commands
@@ -186,8 +186,8 @@ Comprehensive documentation is available in the [`docs/`](docs/) directory:
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/astroguide.git
-cd astroguide
+git clone https://github.com/yourusername/astralmath.git
+cd astralmath
 
 # Install dependencies
 uv sync --all-extras
@@ -196,7 +196,7 @@ uv sync --all-extras
 uv run pytest
 
 # Start development server
-uv run uvicorn astroguide.web:app --reload
+uv run uvicorn astralmath.web:app --reload
 ```
 
 ## Examples
@@ -204,7 +204,7 @@ uv run uvicorn astroguide.web:app --reload
 ### Chart Analysis
 ```python
 # Generate detailed chart analysis
-from astroguide import VedicChart, interpret_chart
+from astralmath import VedicChart, interpret_chart
 
 chart = VedicChart(birth_time, latitude, longitude, timezone)
 interpretation = interpret_chart(chart)
@@ -220,7 +220,7 @@ print(f"Current period: {current_dasha['current_mahadasha']}")
 
 ### Compatibility Analysis
 ```python
-from astroguide import calculate_compatibility
+from astralmath import calculate_compatibility
 
 # Calculate relationship compatibility
 compatibility = calculate_compatibility(chart1, chart2)
@@ -229,7 +229,7 @@ print(f"Compatibility score: {compatibility['total_score']}/36")
 
 ### Chart Visualization
 ```python
-from astroguide import draw_north_indian_chart, draw_south_indian_chart
+from astralmath import draw_north_indian_chart, draw_south_indian_chart
 
 # Draw traditional chart styles
 draw_north_indian_chart(chart, 'north_chart.png')
@@ -250,9 +250,9 @@ MIT License - see [LICENSE](LICENSE) file for details.
 ## Support
 
 - **Documentation**: [docs/](docs/) directory
-- **Issues**: [GitHub Issues](https://github.com/yourusername/astroguide/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/yourusername/astroguide/discussions)
+- **Issues**: [GitHub Issues](https://github.com/yourusername/astralmath/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/yourusername/astralmath/discussions)
 
 ---
 
-*AstroGuide combines ancient Vedic wisdom with modern technology to provide accurate, accessible astrological analysis.*
+*AstralMath combines ancient Vedic wisdom with modern technology to provide accurate, accessible astrological analysis.*

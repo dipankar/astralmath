@@ -24,7 +24,7 @@ The system evaluates 8 aspects (Ashta Kuta) worth a total of 36 points:
 ### Python
 
 ```python
-from astroguide import VedicChart, calculate_compatibility
+from astralmath import VedicChart, calculate_compatibility
 from datetime import datetime
 import pytz
 
@@ -47,7 +47,7 @@ print(f"Compatibility: {result['percentage']:.1f}%")
 ### CLI
 
 ```bash
-astroguide compatibility \
+astralmath compatibility \
   --year1 1990 --month1 5 --day1 15 --hour1 14 --minute1 30 \
   --latitude1 28.6139 --longitude1 77.2090 --timezone1 Asia/Kolkata \
   --year2 1988 --month2 8 --day2 22 --hour2 9 --minute2 45 \

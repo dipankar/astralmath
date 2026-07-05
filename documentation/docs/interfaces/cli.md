@@ -1,14 +1,14 @@
 # CLI Commands
 
-AstroGuide provides a command-line interface for quick astrological calculations without writing code.
+AstralMath provides a command-line interface for quick astrological calculations without writing code.
 
 ## Installation
 
-The CLI is automatically available after installing AstroGuide:
+The CLI is automatically available after installing AstralMath:
 
 ```bash
 # Verify installation
-astroguide --version
+astralmath --version
 ```
 
 ## Global Options
@@ -25,7 +25,7 @@ astroguide --version
 Generate a birth chart visualization:
 
 ```bash
-astroguide chart \
+astralmath chart \
   --year 1990 --month 5 --day 15 \
   --hour 14 --minute 30 \
   --latitude 28.6139 --longitude 77.2090 \
@@ -52,7 +52,7 @@ astroguide chart \
 Display planetary positions:
 
 ```bash
-astroguide planets \
+astralmath planets \
   --year 1990 --month 5 --day 15 \
   --hour 14 --minute 30 \
   --latitude 28.6139 --longitude 77.2090 \
@@ -75,7 +75,7 @@ MA: 89.32° in Gemini (Sign 3), House 10, Mrigashira Nakshatra
 Display Vimshottari dasha periods:
 
 ```bash
-astroguide dashas \
+astralmath dashas \
   --year 1990 --month 5 --day 15 \
   --hour 14 --minute 30 \
   --latitude 28.6139 --longitude 77.2090 \
@@ -107,7 +107,7 @@ Upcoming Periods:
 Calculate compatibility between two charts:
 
 ```bash
-astroguide compatibility \
+astralmath compatibility \
   --year1 1990 --month1 5 --day1 15 \
   --hour1 14 --minute1 30 \
   --latitude1 28.6139 --longitude1 77.2090 \
@@ -176,7 +176,7 @@ Use IANA timezone names:
 ### Generate Chart for Delhi Birth
 
 ```bash
-astroguide chart \
+astralmath chart \
   --year 1985 --month 3 --day 21 \
   --hour 6 --minute 15 \
   --latitude 28.6139 --longitude 77.2090 \
@@ -187,7 +187,7 @@ astroguide chart \
 ### Quick Planet Check
 
 ```bash
-astroguide planets \
+astralmath planets \
   --year 2000 --month 1 --day 1 \
   --hour 0 --minute 0 \
   --latitude 0 --longitude 0 \
@@ -197,7 +197,7 @@ astroguide planets \
 ### Compatibility for Mumbai Couple
 
 ```bash
-astroguide compatibility \
+astralmath compatibility \
   --year1 1992 --month1 7 --day1 10 \
   --hour1 11 --minute1 30 \
   --latitude1 19.0760 --longitude1 72.8777 \
@@ -223,10 +223,10 @@ Text output uses formatted tables and can be redirected:
 
 ```bash
 # Save to file
-astroguide planets ... > planets.txt
+astralmath planets ... > planets.txt
 
 # Pipe to other tools
-astroguide planets ... | grep "Moon"
+astralmath planets ... | grep "Moon"
 ```
 
 ## Error Messages

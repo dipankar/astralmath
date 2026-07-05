@@ -1,8 +1,8 @@
-# AstroGuide Architecture Documentation
+# AstralMath Architecture Documentation
 
 ## System Overview
 
-AstroGuide is built as a layered architecture with four main components:
+AstralMath is built as a layered architecture with four main components:
 
 ```
 ┌─────────────────────────────────────────────────┐
@@ -23,7 +23,7 @@ AstroGuide is built as a layered architecture with four main components:
 ### Module Organization
 
 ```
-astroguide/
+astralmath/
 ├── __init__.py          # Package exports
 ├── chart.py             # Main VedicChart class
 ├── planets.py           # Planet calculations
@@ -276,4 +276,4 @@ graph TD
 - **Usage**: Command examples
 - **Concepts**: Astrological explanations
 
-This architecture documentation provides a comprehensive view of AstroGuide's design decisions, component interactions, and technical implementation details.
+This architecture documentation provides a comprehensive view of AstralMath's design decisions, component interactions, and technical implementation details.

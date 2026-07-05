@@ -1,6 +1,6 @@
 # Yogas
 
-Yogas are specific planetary combinations that indicate special life circumstances, talents, or events. AstroGuide detects multiple yoga types in birth charts.
+Yogas are specific planetary combinations that indicate special life circumstances, talents, or events. AstralMath detects multiple yoga types in birth charts.
 
 ## Understanding Yogas
 
@@ -13,7 +13,7 @@ A yoga forms when planets occupy specific positions relative to each other, the 
 ## Accessing Yogas
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 
 chart = VedicChart(birth_time, lat, lon, timezone)
 

@@ -18,7 +18,7 @@ from .models.agent_models import (
 )
 
 app = FastAPI(
-    title="AstroGuide API",
+    title="AstralMath API",
     description="A RESTful API for Vedic astrology calculations",
     version="0.1.0"
 )
@@ -156,7 +156,7 @@ class ExpertResponse(BaseModel):
 async def root():
     """Root endpoint with API information."""
     return {
-        "message": "Welcome to the AstroGuide API",
+        "message": "Welcome to the AstralMath API",
         "version": "0.1.0",
         "description": "A RESTful API for Vedic astrology calculations"
     }

@@ -1,13 +1,13 @@
 # Quick Start
 
-Get up and running with AstroGuide in minutes.
+Get up and running with AstralMath in minutes.
 
 ## Generate Your First Birth Chart
 
 ### Using Python
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 from datetime import datetime
 import pytz
 
@@ -33,7 +33,7 @@ print(f"Moon Nakshatra: {chart.planets['MO'].nakshatra.name}")
 ### Using the CLI
 
 ```bash
-astroguide chart \
+astralmath chart \
   --year 1990 --month 5 --day 15 \
   --hour 14 --minute 30 \
   --latitude 28.6139 --longitude 77.2090 \
@@ -44,7 +44,7 @@ astroguide chart \
 
 Start the server:
 ```bash
-uv run uvicorn astroguide.web:app --port 8000
+uv run uvicorn astralmath.web:app --port 8000
 ```
 
 Make a request:
@@ -104,7 +104,7 @@ for yoga in chart.yogas:
 ## Calculate Compatibility
 
 ```python
-from astroguide import calculate_compatibility
+from astralmath import calculate_compatibility
 
 # Create two charts
 chart1 = VedicChart(birth_time1, lat1, lon1, tz1)

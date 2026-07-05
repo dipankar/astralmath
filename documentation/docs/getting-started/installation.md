@@ -1,6 +1,6 @@
 # Installation
 
-This guide covers installing AstroGuide on your system.
+This guide covers installing AstralMath on your system.
 
 ## Requirements
 
@@ -10,12 +10,12 @@ This guide covers installing AstroGuide on your system.
 
 ## Quick Install
 
-The fastest way to install AstroGuide with all dependencies:
+The fastest way to install AstralMath with all dependencies:
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/astroguide.git
-cd astroguide
+git clone https://github.com/yourusername/astralmath.git
+cd astralmath
 
 # Install everything (backend + frontend)
 make install
@@ -31,7 +31,7 @@ make install
 # Install uv if you don't have it
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
-# Install AstroGuide dependencies
+# Install AstralMath dependencies
 uv sync
 ```
 
@@ -51,7 +51,7 @@ pip install -e .
 The Web UI requires Node.js:
 
 ```bash
-cd astroguide-ui
+cd astralmath-ui
 npm install
 ```
 
@@ -60,26 +60,26 @@ npm install
 ### Check CLI
 
 ```bash
-astroguide --version
+astralmath --version
 ```
 
 Expected output:
 ```
-AstroGuide v0.1.0
+AstralMath v0.1.0
 ```
 
 ### Check Python Library
 
 ```python
-from astroguide import VedicChart
-print("AstroGuide installed successfully!")
+from astralmath import VedicChart
+print("AstralMath installed successfully!")
 ```
 
 ### Check Web API
 
 ```bash
 # Start the server
-uv run uvicorn astroguide.web:app --port 8000
+uv run uvicorn astralmath.web:app --port 8000
 
 # In another terminal, check health
 curl http://localhost:8000/health
@@ -87,7 +87,7 @@ curl http://localhost:8000/health
 
 ## Environment Variables
 
-AstroGuide uses optional environment variables for additional features:
+AstralMath uses optional environment variables for additional features:
 
 | Variable | Description | Required |
 |----------|-------------|----------|
@@ -117,7 +117,7 @@ uv pip install --force-reinstall pyswisseph
 
 ```bash
 # Ensure proper permissions
-chmod +x $(which astroguide)
+chmod +x $(which astralmath)
 ```
 
 ### Node.js Version Issues
@@ -133,7 +133,7 @@ nvm use 18
 
 ## Next Steps
 
-Now that AstroGuide is installed:
+Now that AstralMath is installed:
 
 1. [Quick Start Guide](quickstart.md) - Generate your first chart
 2. [Configuration](configuration.md) - Set up API keys

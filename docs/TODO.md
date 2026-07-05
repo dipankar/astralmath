@@ -1,12 +1,12 @@
-# AstroGuide - Development Roadmap
+# AstralMath - Development Roadmap
 
-This document outlines the tasks needed to transform AstroGuide into a complete Python package with CLI, FastAPI web service, and Svelte UI.
+This document outlines the tasks needed to transform AstralMath into a complete Python package with CLI, FastAPI web service, and Svelte UI.
 
 ## 1. Project Structure & Packaging
 
 ### 1.1. Package Structure
 - [ ] Refactor project structure to follow standard Python package conventions
-- [ ] Move all modules into the `astroguide` package directory
+- [ ] Move all modules into the `astralmath` package directory
 - [ ] Ensure all imports are relative or properly configured
 - [ ] Add `__all__` to `__init__.py` files for proper exports
 - [ ] Create separate sub-packages for different functionalities (core, web, cli, ui)

@@ -19,7 +19,7 @@ The nine planets (Navagraha) are the core of Vedic astrology. Each planet repres
 ## Accessing Planetary Data
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 
 chart = VedicChart(birth_time, lat, lon, timezone)
 
@@ -160,7 +160,7 @@ Planets too close to the Sun become combust:
 View planetary positions from command line:
 
 ```bash
-astroguide planets \
+astralmath planets \
   --year 1990 --month 5 --day 15 \
   --hour 14 --minute 30 \
   --latitude 28.6139 --longitude 77.2090 \

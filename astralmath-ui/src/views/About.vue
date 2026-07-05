@@ -3,7 +3,7 @@
     <!-- Header -->
     <div class="text-center">
       <h1 class="text-4xl font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent mb-4">
-        About AstroGuide
+        About AstralMath
       </h1>
       <p class="text-xl text-surface-600-300-token max-w-3xl mx-auto">
         A comprehensive Vedic astrology toolkit that combines ancient wisdom with modern precision
@@ -138,7 +138,7 @@
         <div>
           <h3 class="font-bold text-lg mb-3 text-secondary-600-300-token">Sidereal System</h3>
           <p class="text-surface-600-300-token mb-4">
-            AstroGuide uses the sidereal zodiac system, which accounts for the precession of equinoxes
+            AstralMath uses the sidereal zodiac system, which accounts for the precession of equinoxes
             using the Lahiri ayanamsa, providing more accurate astronomical positions.
           </p>
           <h3 class="font-bold text-lg mb-3 text-secondary-600-300-token">Traditional Methods</h3>
@@ -168,13 +168,13 @@
       <h2 class="text-2xl font-bold mb-6 text-center text-primary-600-300-token">Development</h2>
       <div class="text-center max-w-2xl mx-auto">
         <p class="text-surface-600-300-token mb-6">
-          AstroGuide is an open-source project that aims to make authentic Vedic astrology
+          AstralMath is an open-source project that aims to make authentic Vedic astrology
           accessible through modern technology. The project combines traditional astrological
           knowledge with contemporary software engineering practices.
         </p>
         <div class="flex justify-center space-x-4">
           <a
-            href="https://github.com/yourusername/astroguide"
+            href="https://github.com/yourusername/astralmath"
             target="_blank"
             class="btn variant-outline-primary"
           >

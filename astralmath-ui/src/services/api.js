@@ -34,7 +34,7 @@ api.interceptors.response.use(
     } else if (error.response?.status === 500) {
       throw new Error('Server error. Please try again later.')
     } else if (error.code === 'ECONNREFUSED') {
-      throw new Error('Cannot connect to AstroGuide service. Please ensure the API server is running.')
+      throw new Error('Cannot connect to AstralMath service. Please ensure the API server is running.')
     }
 
     throw new Error(error.response?.data?.detail || error.message || 'An unexpected error occurred')

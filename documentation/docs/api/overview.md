@@ -1,11 +1,11 @@
 # API Reference Overview
 
-This section provides detailed documentation of all public classes, functions, and modules in AstroGuide.
+This section provides detailed documentation of all public classes, functions, and modules in AstralMath.
 
 ## Module Structure
 
 ```
-astroguide/
+astralmath/
 ├── __init__.py          # Public API exports
 ├── chart.py             # VedicChart class
 ├── chart_builder.py     # ChartBuilder pattern
@@ -37,10 +37,10 @@ astroguide/
 
 ## Public API
 
-The main public API is exposed through `astroguide/__init__.py`:
+The main public API is exposed through `astralmath/__init__.py`:
 
 ```python
-from astroguide import (
+from astralmath import (
     # Core classes
     VedicChart,
     Planet,
@@ -77,7 +77,7 @@ from astroguide import (
 
 ## Type Hints
 
-AstroGuide uses Python type hints throughout:
+AstralMath uses Python type hints throughout:
 
 ```python
 from datetime import datetime
@@ -126,7 +126,7 @@ SIGNS = {
 All public APIs raise standard Python exceptions:
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 
 try:
     chart = VedicChart(birth_time, lat, lon, timezone)

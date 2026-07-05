@@ -4,7 +4,7 @@
     <div class="text-center py-12">
       <div class="max-w-4xl mx-auto">
         <h1 class="text-4xl md:text-6xl font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent mb-6">
-          Welcome to AstroGuide
+          Welcome to AstralMath
         </h1>
         <p class="text-xl text-surface-600-300-token mb-8">
           Professional Vedic astrology calculations with modern precision and traditional wisdom
@@ -115,7 +115,7 @@
         </button>
       </div>
       <p v-if="apiStatus === 'disconnected'" class="text-error-500 mt-2 text-sm">
-        Please ensure the AstroGuide API server is running on http://localhost:8001
+        Please ensure the AstralMath API server is running on http://localhost:8001
       </p>
     </div>
 
@@ -123,7 +123,7 @@
     <div class="card p-6 bg-surface-100-800-token">
       <h3 class="text-xl font-bold mb-4 text-primary-600-300-token">Try a Sample Chart</h3>
       <p class="text-surface-600-300-token mb-4">
-        Generate a sample birth chart to explore AstroGuide's features including Ashtakavarga, Shadbala, Jaimini analysis, and more.
+        Generate a sample birth chart to explore AstralMath's features including Ashtakavarga, Shadbala, Jaimini analysis, and more.
       </p>
       <button
         @click="generateSampleChart"
@@ -141,7 +141,7 @@
       </h2>
       <div class="max-w-4xl mx-auto text-center">
         <p class="text-lg text-surface-600-300-token mb-6">
-          AstroGuide combines traditional Vedic astrology principles with cutting-edge astronomical calculations
+          AstralMath combines traditional Vedic astrology principles with cutting-edge astronomical calculations
           powered by the Swiss Ephemeris. Get accurate birth charts, compatibility analysis, and personalized
           insights with professional-grade precision.
         </p>

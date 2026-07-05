@@ -35,7 +35,7 @@ The Vimshottari system spans 120 years:
 ### Step 1: Create Your Chart
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 from datetime import datetime
 import pytz
 
@@ -252,7 +252,7 @@ create_life_timeline(chart)
 ## Complete Analysis Script
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 from datetime import datetime
 import pytz
 
