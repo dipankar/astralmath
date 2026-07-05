@@ -1,6 +1,6 @@
-# AstroGuide Web UI
+# AstralMath Web UI
 
-Modern Vue 3 + Skeleton UI + Tailwind CSS web interface for AstroGuide Vedic astrology calculations.
+Modern Vue 3 + Skeleton UI + Tailwind CSS web interface for AstralMath Vedic astrology calculations.
 
 ## 🚀 Features
 
@@ -10,13 +10,13 @@ Modern Vue 3 + Skeleton UI + Tailwind CSS web interface for AstroGuide Vedic ast
 - **Interactive Forms**: Real-time validation and user-friendly birth data inputs
 - **Professional Charts**: Generate detailed Vedic birth charts with interpretations
 - **Compatibility Analysis**: Advanced relationship compatibility using Guna Milan
-- **API Integration**: Seamless connection to AstroGuide Python backend
+- **API Integration**: Seamless connection to AstralMath Python backend
 
 ## 📦 Quick Start
 
 ### Prerequisites
 - Node.js 16+
-- AstroGuide API server running on http://localhost:8000
+- AstralMath API server running on http://localhost:8000
 
 ### Installation
 
@@ -52,7 +52,7 @@ src/
 ├── composables/         # Vue composition functions
 │   └── useNotifications.js
 ├── services/            # API and external services
-│   └── api.js          # AstroGuide API client
+│   └── api.js          # AstralMath API client
 ├── views/              # Page components
 │   ├── Home.vue        # Landing page
 │   ├── Chart.vue       # Birth chart generator
@@ -88,11 +88,11 @@ src/
 ## 🔧 Configuration
 
 ### Environment Setup
-The UI connects to the AstroGuide API server. Ensure the backend is running:
+The UI connects to the AstralMath API server. Ensure the backend is running:
 
 ```bash
-# In the main astroguide directory
-uv run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
+# In the main astralmath directory
+uv run uvicorn astralmath.web:app --host 0.0.0.0 --port 8000
 ```
 
 ### API Configuration
@@ -133,7 +133,7 @@ Themes are configured in `tailwind.config.js` using Skeleton UI presets:
 ## 🧩 API Integration
 
 ### Service Layer
-The `api.js` service provides a clean interface to the AstroGuide backend:
+The `api.js` service provides a clean interface to the AstralMath backend:
 
 ```javascript
 import { astroAPI } from '@/services/api'
@@ -157,7 +157,7 @@ const positions = await astroAPI.getCurrentPositions(lat, lon)
 ## 🎯 Development
 
 ### Getting Started
-1. Ensure AstroGuide API is running on port 8000
+1. Ensure AstralMath API is running on port 8000
 2. Install dependencies: `npm install`
 3. Start development server: `npm run dev`
 4. Open http://localhost:5173 in your browser
@@ -239,7 +239,7 @@ MIT License - see main project LICENSE file for details.
 - **Tailwind CSS**: For the utility-first CSS framework
 - **Skeleton Labs**: For the beautiful UI component library
 - **Vite Team**: For the lightning-fast build tool
-- **AstroGuide Project**: For the comprehensive astrology backend
+- **AstralMath Project**: For the comprehensive astrology backend
 
 ---
 

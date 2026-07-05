@@ -29,7 +29,7 @@ The Vimshottari system is based on a 120-year cycle:
 ## Calculating Dashas
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 
 chart = VedicChart(birth_time, lat, lon, timezone)
 
@@ -127,7 +127,7 @@ dasha_lord = chart.vimshottari_dasha['current_mahadasha']
 View dasha periods:
 
 ```bash
-astroguide dashas \
+astralmath dashas \
   --year 1990 --month 5 --day 15 \
   --hour 14 --minute 30 \
   --latitude 28.6139 --longitude 77.2090 \

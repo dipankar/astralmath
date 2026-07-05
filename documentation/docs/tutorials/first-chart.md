@@ -1,6 +1,6 @@
 # Your First Chart
 
-This tutorial walks you through creating and understanding your first Vedic birth chart with AstroGuide.
+This tutorial walks you through creating and understanding your first Vedic birth chart with AstralMath.
 
 ## What You'll Learn
 
@@ -11,7 +11,7 @@ This tutorial walks you through creating and understanding your first Vedic birt
 
 ## Prerequisites
 
-- AstroGuide installed ([Installation Guide](../getting-started/installation.md))
+- AstralMath installed ([Installation Guide](../getting-started/installation.md))
 - Birth details: date, time, and location
 
 ## Step 1: Gather Birth Information
@@ -39,7 +39,7 @@ Use a service like Google Maps to find latitude/longitude:
 ### Using Python
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 from datetime import datetime
 import pytz
 
@@ -64,7 +64,7 @@ print("Chart created successfully!")
 ### Using CLI
 
 ```bash
-astroguide chart \
+astralmath chart \
   --year 1990 --month 5 --day 15 \
   --hour 14 --minute 30 \
   --latitude 28.6139 --longitude 77.2090 \
@@ -177,7 +177,7 @@ else:
 ## Step 8: Save the Chart Image
 
 ```python
-from astroguide import draw_north_indian_chart
+from astralmath import draw_north_indian_chart
 
 # Save as PNG
 draw_north_indian_chart(chart, 'my_birth_chart.png')
@@ -189,7 +189,7 @@ print("Chart saved to my_birth_chart.png")
 Here's everything together:
 
 ```python
-from astroguide import VedicChart, draw_north_indian_chart
+from astralmath import VedicChart, draw_north_indian_chart
 from datetime import datetime
 import pytz
 

@@ -5,7 +5,7 @@ The `VedicChart` class is the primary interface for generating and accessing Ved
 ## Import
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 ```
 
 ## Constructor
@@ -35,7 +35,7 @@ VedicChart(
 ### Example
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 from datetime import datetime
 import pytz
 
@@ -234,7 +234,7 @@ Uses Swiss Ephemeris for astronomical calculations.
 ### Complete Chart Analysis
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 from datetime import datetime
 import pytz
 

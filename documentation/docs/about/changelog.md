@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to AstroGuide will be documented in this file.
+All notable changes to AstralMath will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -28,10 +28,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Guna Milan compatibility scoring
 
 #### CLI Application
-- `astroguide chart` - Generate birth charts
-- `astroguide planets` - View planetary positions
-- `astroguide dashas` - View dasha periods
-- `astroguide compatibility` - Calculate compatibility
+- `astralmath chart` - Generate birth charts
+- `astralmath planets` - View planetary positions
+- `astralmath dashas` - View dasha periods
+- `astralmath compatibility` - Calculate compatibility
 
 #### Web API
 - FastAPI-based REST endpoints
@@ -114,7 +114,7 @@ No breaking changes - first public release.
 
 Found a bug or have a feature request?
 
-1. Check existing [GitHub Issues](https://github.com/yourusername/astroguide/issues)
+1. Check existing [GitHub Issues](https://github.com/yourusername/astralmath/issues)
 2. Open a new issue with details
 3. Include version number and steps to reproduce
 
@@ -122,7 +122,7 @@ Found a bug or have a feature request?
 
 ### Contributors
 
-See [GitHub Contributors](https://github.com/yourusername/astroguide/graphs/contributors)
+See [GitHub Contributors](https://github.com/yourusername/astralmath/graphs/contributors)
 
 ### Dependencies
 

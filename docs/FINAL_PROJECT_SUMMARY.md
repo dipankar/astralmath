@@ -1,8 +1,8 @@
-# AstroGuide - Complete Development Summary
+# AstralMath - Complete Development Summary
 
 ## Overview
 
-We've successfully transformed AstroGuide from a collection of loosely connected scripts into a complete Vedic astrology toolkit with three distinct interfaces:
+We've successfully transformed AstralMath from a collection of loosely connected scripts into a complete Vedic astrology toolkit with three distinct interfaces:
 
 1. **Core Library** - A comprehensive Python package for astrological calculations
 2. **CLI Application** - Command-line interface for quick calculations and automation
@@ -65,8 +65,8 @@ We've successfully transformed AstroGuide from a collection of loosely connected
 ## Project Structure
 
 ```
-astroguide/
-├── astroguide/           # Core Python package
+astralmath/
+├── astralmath/           # Core Python package
 │   ├── __init__.py       # Package initialization
 │   ├── chart.py          # Main chart generation and calculations
 │   ├── planets.py        # Planet class and calculations
@@ -85,7 +85,7 @@ astroguide/
 │   ├── cli.py            # CLI application
 │   ├── web.py            # Web service API
 │   └── webapp.py         # Web service entry point
-├── astroguide-ui/        # SvelteKit web interface
+├── astralmath-ui/        # SvelteKit web interface
 │   ├── src/              # Source code
 │   │   ├── lib/          # Shared utilities and API service
 │   │   ├── routes/       # Page components
@@ -162,22 +162,22 @@ uv sync --all-extras
 ### CLI Application
 ```bash
 # Generate a birth chart
-astroguide chart --year 1990 --month 5 --day 15 --hour 14 --minute 30 --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
+astralmath chart --year 1990 --month 5 --day 15 --hour 14 --minute 30 --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
 
 # Show planetary positions
-astroguide planets --year 1990 --month 5 --day 15 --hour 14 --minute 30 --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
+astralmath planets --year 1990 --month 5 --day 15 --hour 14 --minute 30 --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
 
 # Calculate dasha periods
-astroguide dashas --year 1990 --month 5 --day 15 --hour 14 --minute 30 --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
+astralmath dashas --year 1990 --month 5 --day 15 --hour 14 --minute 30 --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
 
 # Calculate compatibility
-astroguide compatibility --year1 1990 --month1 5 --day1 15 --hour1 14 --minute1 30 --latitude1 28.6139 --longitude1 77.2090 --timezone1 Asia/Kolkata --year2 1992 --month2 8 --day2 20 --hour2 10 --minute2 0 --latitude2 28.6139 --longitude2 77.2090 --timezone2 Asia/Kolkata
+astralmath compatibility --year1 1990 --month1 5 --day1 15 --hour1 14 --minute1 30 --latitude1 28.6139 --longitude1 77.2090 --timezone1 Asia/Kolkata --year2 1992 --month2 8 --day2 20 --hour2 10 --minute2 0 --latitude2 28.6139 --longitude2 77.2090 --timezone2 Asia/Kolkata
 ```
 
 ### Web Service
 ```bash
 # Start the web service
-uv run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
+uv run uvicorn astralmath.web:app --host 0.0.0.0 --port 8000
 
 # Generate a birth chart (API call)
 curl -X POST "http://localhost:8000/chart" -H "Content-Type: application/json" -d '{
@@ -195,7 +195,7 @@ curl -X POST "http://localhost:8000/chart" -H "Content-Type: application/json" -
 ### Web UI
 ```bash
 # Navigate to the UI directory
-cd astroguide-ui
+cd astralmath-ui
 
 # Install dependencies
 npm install
@@ -237,4 +237,4 @@ npm run dev
 
 ## Conclusion
 
-AstroGuide is now a complete Vedic astrology toolkit with multiple interfaces to suit different user needs. The core library provides the foundation for all calculations, while the CLI, web service, and web UI provide accessible ways to interact with the system. The modular architecture makes it easy to extend and maintain, ensuring long-term sustainability and growth.
+AstralMath is now a complete Vedic astrology toolkit with multiple interfaces to suit different user needs. The core library provides the foundation for all calculations, while the CLI, web service, and web UI provide accessible ways to interact with the system. The modular architecture makes it easy to extend and maintain, ensuring long-term sustainability and growth.

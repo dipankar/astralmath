@@ -1,4 +1,4 @@
-# AstroGuide API Reference
+# AstralMath API Reference
 
 ## Core Library API
 
@@ -7,7 +7,7 @@
 The main class for generating Vedic birth charts.
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 from datetime import datetime
 import pytz
 
@@ -92,7 +92,7 @@ print(f"Moon is in {moon_nakshatra.name}, Pada {moon_nakshatra.pada}")
 ### Compatibility Functions
 
 ```python
-from astroguide import calculate_compatibility
+from astralmath import calculate_compatibility
 
 # Calculate compatibility between two charts
 compatibility = calculate_compatibility(chart1, chart2)
@@ -102,7 +102,7 @@ print(f"Compatibility score: {compatibility['total_score']}/36")
 ## Chart Drawing Functions
 
 ```python
-from astroguide import draw_north_indian_chart, draw_south_indian_chart
+from astralmath import draw_north_indian_chart, draw_south_indian_chart
 
 # Draw North Indian style chart
 draw_north_indian_chart(chart, 'north_chart.png')
@@ -195,7 +195,7 @@ Base URL: `http://localhost:8000`
 ### Generate Chart
 
 ```bash
-astroguide chart --year 1990 --month 5 --day 15 --hour 14 --minute 30 \
+astralmath chart --year 1990 --month 5 --day 15 --hour 14 --minute 30 \
   --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata \
   --output chart.png
 ```
@@ -203,14 +203,14 @@ astroguide chart --year 1990 --month 5 --day 15 --hour 14 --minute 30 \
 ### Show Planetary Positions
 
 ```bash
-astroguide planets --year 1990 --month 5 --day 15 --hour 14 --minute 30 \
+astralmath planets --year 1990 --month 5 --day 15 --hour 14 --minute 30 \
   --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
 ```
 
 ### Calculate Compatibility
 
 ```bash
-astroguide compatibility \
+astralmath compatibility \
   --person1 1990 5 15 14 30 28.6139 77.2090 Asia/Kolkata \
   --person2 1988 8 22 9 45 19.0760 72.8777 Asia/Kolkata
 ```
@@ -218,7 +218,7 @@ astroguide compatibility \
 ### Show Current Transits
 
 ```bash
-astroguide transits --latitude 28.6139 --longitude 77.2090
+astralmath transits --latitude 28.6139 --longitude 77.2090
 ```
 
 ## Error Handling
@@ -283,7 +283,7 @@ NAKSHATRAS = [
 ### Complete Chart Analysis
 
 ```python
-from astroguide import VedicChart, interpret_chart
+from astralmath import VedicChart, interpret_chart
 from datetime import datetime
 import pytz
 
@@ -308,7 +308,7 @@ for yoga in chart.yogas:
 ### Real-time Transit Analysis
 
 ```python
-from astroguide.real_time_astronomy import RealTimeAstronomy
+from astralmath.real_time_astronomy import RealTimeAstronomy
 
 # Initialize real-time astronomy
 rt_astro = RealTimeAstronomy(api_key="your_api_key")
@@ -337,4 +337,4 @@ for dasha in chart.dashas:
     print(f"{dasha.planet}: {dasha.start_date} to {dasha.end_date}")
 ```
 
-This API reference provides comprehensive documentation for all available functions, classes, and endpoints in AstroGuide.
+This API reference provides comprehensive documentation for all available functions, classes, and endpoints in AstralMath.

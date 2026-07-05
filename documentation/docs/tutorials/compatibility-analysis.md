@@ -1,6 +1,6 @@
 # Compatibility Analysis Tutorial
 
-Learn how to analyze relationship compatibility using AstroGuide's Guna Milan system.
+Learn how to analyze relationship compatibility using AstralMath's Guna Milan system.
 
 ## What You'll Learn
 
@@ -11,7 +11,7 @@ Learn how to analyze relationship compatibility using AstroGuide's Guna Milan sy
 
 ## Prerequisites
 
-- AstroGuide installed
+- AstralMath installed
 - Birth details for two people
 
 ## Step 1: Gather Birth Information
@@ -31,7 +31,7 @@ You need details for both individuals:
 ## Step 2: Create Both Charts
 
 ```python
-from astroguide import VedicChart, calculate_compatibility
+from astralmath import VedicChart, calculate_compatibility
 from datetime import datetime
 import pytz
 
@@ -377,7 +377,7 @@ result = full_compatibility_report(chart1, chart2)
 ## CLI Method
 
 ```bash
-astroguide compatibility \
+astralmath compatibility \
   --year1 1990 --month1 5 --day1 15 \
   --hour1 14 --minute1 30 \
   --latitude1 28.6139 --longitude1 77.2090 \

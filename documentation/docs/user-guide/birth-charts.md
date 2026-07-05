@@ -16,7 +16,7 @@ A Vedic birth chart consists of:
 ### Python
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 from datetime import datetime
 import pytz
 
@@ -37,7 +37,7 @@ chart = VedicChart(
 ### CLI
 
 ```bash
-astroguide chart \
+astralmath chart \
   --year 1990 --month 5 --day 15 \
   --hour 14 --minute 30 \
   --latitude 28.6139 --longitude 77.2090 \
@@ -121,19 +121,19 @@ for aspect in chart.aspects:
 
 ## Chart Styles
 
-AstroGuide supports traditional chart styles:
+AstralMath supports traditional chart styles:
 
 ### North Indian Style
 
 ```python
-from astroguide import draw_north_indian_chart
+from astralmath import draw_north_indian_chart
 draw_north_indian_chart(chart, 'north_chart.png')
 ```
 
 ### South Indian Style
 
 ```python
-from astroguide import draw_south_indian_chart
+from astralmath import draw_south_indian_chart
 draw_south_indian_chart(chart, 'south_chart.png')
 ```
 
@@ -142,7 +142,7 @@ draw_south_indian_chart(chart, 'south_chart.png')
 Get AI-powered interpretations:
 
 ```python
-from astroguide import interpret_chart
+from astralmath import interpret_chart
 
 interpretation = interpret_chart(chart)
 print(interpretation['summary'])

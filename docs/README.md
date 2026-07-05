@@ -1,6 +1,6 @@
-# AstroGuide Documentation
+# AstralMath Documentation
 
-Welcome to the comprehensive documentation for AstroGuide, a complete Vedic astrology toolkit with Python library, CLI, Web API, and Web UI components.
+Welcome to the comprehensive documentation for AstralMath, a complete Vedic astrology toolkit with Python library, CLI, Web API, and Web UI components.
 
 ## Quick Start
 
@@ -10,13 +10,13 @@ Welcome to the comprehensive documentation for AstroGuide, a complete Vedic astr
 uv sync --all-extras
 
 # Install UI dependencies
-cd astroguide-ui
+cd astralmath-ui
 npm install
 ```
 
 ### Basic Usage
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 from datetime import datetime
 import pytz
 
@@ -80,7 +80,7 @@ chart = VedicChart(birth_time, 28.6139, 77.2090, 'Asia/Kolkata')
 ### Using the Python Library
 ```python
 # Basic chart generation
-from astroguide import VedicChart, draw_north_indian_chart
+from astralmath import VedicChart, draw_north_indian_chart
 
 chart = VedicChart(date, latitude, longitude, timezone)
 draw_north_indian_chart(chart, 'chart.png')
@@ -94,18 +94,18 @@ print(f"Moon nakshatra: {chart.planets['MO'].nakshatra.name}")
 ### Using the CLI
 ```bash
 # Generate a chart
-astroguide chart --year 1990 --month 5 --day 15 --hour 14 --minute 30 \
+astralmath chart --year 1990 --month 5 --day 15 --hour 14 --minute 30 \
   --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
 
 # Show planetary positions
-astroguide planets --year 1990 --month 5 --day 15 --hour 14 --minute 30 \
+astralmath planets --year 1990 --month 5 --day 15 --hour 14 --minute 30 \
   --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
 ```
 
 ### Using the Web API
 ```bash
 # Start the web service
-uv run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
+uv run uvicorn astralmath.web:app --host 0.0.0.0 --port 8000
 
 # Generate chart via API
 curl -X POST "http://localhost:8000/chart" \
@@ -116,7 +116,7 @@ curl -X POST "http://localhost:8000/chart" \
 ### Using the Web UI
 ```bash
 # Start the development server
-cd astroguide-ui
+cd astralmath-ui
 npm run dev
 
 # Access the UI at http://localhost:5173
@@ -185,14 +185,14 @@ npm run dev
 ### Development Setup
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/astroguide.git
-cd astroguide
+git clone https://github.com/yourusername/astralmath.git
+cd astralmath
 
 # Install Python dependencies
 uv sync --all-extras
 
 # Install UI dependencies
-cd astroguide-ui
+cd astralmath-ui
 npm install
 
 # Run tests

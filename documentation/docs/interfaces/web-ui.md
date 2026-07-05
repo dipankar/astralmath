@@ -1,6 +1,6 @@
 # Web UI
 
-AstroGuide includes a modern web interface built with Vue 3 and Tailwind CSS for interactive chart generation and analysis.
+AstralMath includes a modern web interface built with Vue 3 and Tailwind CSS for interactive chart generation and analysis.
 
 ## Quick Start
 
@@ -16,7 +16,7 @@ AstroGuide includes a modern web interface built with Vue 3 and Tailwind CSS for
 make dev
 
 # Or start frontend only (backend must be running)
-cd astroguide-ui
+cd astralmath-ui
 npm install
 npm run dev
 ```
@@ -79,7 +79,7 @@ Shows:
 
 ### API Endpoint
 
-The frontend connects to the backend API. Configure in `astroguide-ui/src/services/api.js`:
+The frontend connects to the backend API. Configure in `astralmath-ui/src/services/api.js`:
 
 ```javascript
 const API_BASE = 'http://localhost:8000';
@@ -87,7 +87,7 @@ const API_BASE = 'http://localhost:8000';
 
 ### Styling
 
-Customize appearance in `astroguide-ui/tailwind.config.js`:
+Customize appearance in `astralmath-ui/tailwind.config.js`:
 
 ```javascript
 module.exports = {
@@ -107,7 +107,7 @@ module.exports = {
 ### Project Structure
 
 ```
-astroguide-ui/
+astralmath-ui/
 ├── src/
 │   ├── views/           # Page components
 │   │   ├── Home.vue
@@ -131,7 +131,7 @@ astroguide-ui/
 ### Running Development Server
 
 ```bash
-cd astroguide-ui
+cd astralmath-ui
 npm run dev
 ```
 
@@ -140,12 +140,12 @@ The dev server supports hot module replacement for instant updates.
 ### Building for Production
 
 ```bash
-cd astroguide-ui
+cd astralmath-ui
 npm run build
 npm run preview  # Preview the production build
 ```
 
-Build output is in `astroguide-ui/dist/`.
+Build output is in `astralmath-ui/dist/`.
 
 ## Components
 

@@ -1,8 +1,8 @@
-# AstroGuide Web Service - Development Summary
+# AstralMath Web Service - Development Summary
 
 ## Overview
 
-We've successfully developed a comprehensive RESTful API for AstroGuide using FastAPI. The web service provides access to all core astrological calculations and visualizations through HTTP endpoints, making it easy to integrate AstroGuide functionality into web applications and other services.
+We've successfully developed a comprehensive RESTful API for AstralMath using FastAPI. The web service provides access to all core astrological calculations and visualizations through HTTP endpoints, making it easy to integrate AstralMath functionality into web applications and other services.
 
 ## Implemented Endpoints
 
@@ -89,7 +89,7 @@ curl -X GET "http://localhost:8000/health"
 
 The web service follows a clean architecture pattern:
 
-1. **Core Library**: The underlying AstroGuide library provides all astrological calculations
+1. **Core Library**: The underlying AstralMath library provides all astrological calculations
 2. **Web Layer**: FastAPI provides the HTTP interface and handles requests/responses
 3. **Data Models**: Pydantic models ensure data validation and serialization
 4. **Error Handling**: Comprehensive error handling with proper HTTP status codes
@@ -99,15 +99,15 @@ The web service follows a clean architecture pattern:
 ### Development Mode
 ```bash
 # Using uvicorn directly
-uv run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000 --reload
+uv run uvicorn astralmath.web:app --host 0.0.0.0 --port 8000 --reload
 
 # Or using the webapp module
-uv run python -m astroguide.webapp
+uv run python -m astralmath.webapp
 ```
 
 ### Production Mode
 ```bash
-uv run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
+uv run uvicorn astralmath.web:app --host 0.0.0.0 --port 8000
 ```
 
 ## Testing
@@ -131,10 +131,10 @@ All endpoints have been tested with sample data and are working correctly:
 
 ## Integration with Other Components
 
-The web service seamlessly integrates with the other components of AstroGuide:
+The web service seamlessly integrates with the other components of AstralMath:
 
 1. **CLI**: Both the CLI and web service use the same core library
-2. **Core Library**: All astrological calculations are performed by the core AstroGuide library
+2. **Core Library**: All astrological calculations are performed by the core AstralMath library
 3. **Future UI**: The web service will provide the backend for the planned Svelte UI
 
 This architecture ensures consistency across all interfaces and makes it easy to maintain and extend the functionality.

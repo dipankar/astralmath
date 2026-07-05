@@ -1,12 +1,12 @@
-# AstroGuide
+# AstralMath
 
 **A comprehensive Vedic astrology toolkit for accurate birth chart calculations, interpretations, and analysis.**
 
 ---
 
-## What is AstroGuide?
+## What is AstralMath?
 
-AstroGuide is a powerful Python library and web application for Vedic (Jyotish) astrology. It provides precise astronomical calculations using the Swiss Ephemeris, combined with traditional Vedic astrological interpretations.
+AstralMath is a powerful Python library and web application for Vedic (Jyotish) astrology. It provides precise astronomical calculations using the Swiss Ephemeris, combined with traditional Vedic astrological interpretations.
 
 <div class="grid cards" markdown>
 
@@ -55,7 +55,7 @@ AstroGuide is a powerful Python library and web application for Vedic (Jyotish) 
 ## Quick Example
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 from datetime import datetime
 import pytz
 
@@ -71,15 +71,15 @@ print(f"Moon in {chart.planets['MO'].nakshatra.name} nakshatra")
 
 ## Getting Started
 
-New to AstroGuide? Start here:
+New to AstralMath? Start here:
 
-1. [Installation Guide](getting-started/installation.md) - Set up AstroGuide on your system
+1. [Installation Guide](getting-started/installation.md) - Set up AstralMath on your system
 2. [Quick Start](getting-started/quickstart.md) - Generate your first birth chart
 3. [Configuration](getting-started/configuration.md) - Configure API keys and settings
 
 ## Choose Your Interface
 
-AstroGuide offers multiple ways to access its functionality:
+AstralMath offers multiple ways to access its functionality:
 
 | Interface | Best For | Get Started |
 |-----------|----------|-------------|
@@ -112,9 +112,9 @@ AstroGuide offers multiple ways to access its functionality:
 ## Support
 
 - **Documentation**: You're reading it!
-- **Issues**: [GitHub Issues](https://github.com/yourusername/astroguide/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/yourusername/astroguide/discussions)
+- **Issues**: [GitHub Issues](https://github.com/yourusername/astralmath/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/yourusername/astralmath/discussions)
 
 ---
 
-*AstroGuide combines ancient Vedic wisdom with modern technology to provide accurate, accessible astrological analysis.*
+*AstralMath combines ancient Vedic wisdom with modern technology to provide accurate, accessible astrological analysis.*

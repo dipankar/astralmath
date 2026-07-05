@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-AstroGuide is a comprehensive Vedic astrology toolkit with four main components:
-1. **Core Python Library** (`astroguide/`) - Vedic astrology calculations using Swiss Ephemeris
-2. **CLI Application** - Command-line interface via `astroguide.cli:main`
-3. **Web API** (`astroguide/web.py`) - FastAPI-based RESTful service
-4. **Vue 3 Web UI** (`astroguide-ui/`) - Modern responsive frontend
+AstralMath is a comprehensive Vedic astrology toolkit with four main components:
+1. **Core Python Library** (`astralmath/`) - Vedic astrology calculations using Swiss Ephemeris
+2. **CLI Application** - Command-line interface via `astralmath.cli:main`
+3. **Web API** (`astralmath/web.py`) - FastAPI-based RESTful service
+4. **Vue 3 Web UI** (`astralmath-ui/`) - Modern responsive frontend
 
 ## Development Commands
 
@@ -44,27 +44,27 @@ make dev-tmux
 uv sync
 
 # Run CLI commands
-uv run astroguide chart --year 1990 --month 5 --day 15 --hour 14 --minute 30 --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
-uv run astroguide planets [same args]
-uv run astroguide compatibility [args for two people]
+uv run astralmath chart --year 1990 --month 5 --day 15 --hour 14 --minute 30 --latitude 28.6139 --longitude 77.2090 --timezone Asia/Kolkata
+uv run astralmath planets [same args]
+uv run astralmath compatibility [args for two people]
 
 # Start web API server
-uv run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000 --reload
+uv run uvicorn astralmath.web:app --host 0.0.0.0 --port 8000 --reload
 
 # Run tests
 uv run pytest
 uv run pytest tests/test_specific.py  # single test file
 uv run pytest -k "test_function_name"  # specific test
-uv run pytest --cov=astroguide  # with coverage
+uv run pytest --cov=astralmath  # with coverage
 
 # Code quality
-uv run black astroguide/  # format code
-uv run ruff check astroguide/  # linting
+uv run black astralmath/  # format code
+uv run ruff check astralmath/  # linting
 ```
 
 #### Vue Frontend
 ```bash
-cd astroguide-ui
+cd astralmath-ui
 
 # Install dependencies
 npm install
@@ -85,22 +85,22 @@ npm run lint
 ### Core Library Architecture (Refactored)
 The codebase follows a clean, layered architecture:
 
-**Data Layer** (`astroguide/data/`)
+**Data Layer** (`astralmath/data/`)
 - `zodiac.py` - Zodiac sign definitions, rulers, exaltations
 - `nakshatras_data.py` - 27 nakshatras with attributes
 - `planet_constants.py` - Dasha years, compatibility constants
 
-**Calculation Layer** (`astroguide/calculations/`)
+**Calculation Layer** (`astralmath/calculations/`)
 - `dasha.py` - Vimshottari dasha calculation
 - `ashtakavarga.py` - Ashtakavarga points
 - `transits.py` - Transit calculations and interpretations
 - `strength.py` - Shadbala (planetary strength)
 - `chakra.py` - Sarvatobhadra chakra
 
-**Interpretation Layer** (`astroguide/interpretations/`)
+**Interpretation Layer** (`astralmath/interpretations/`)
 - `chart_interpreter.py` - Text interpretations for charts and planets
 
-**Service Layer** (`astroguide/services/`)
+**Service Layer** (`astralmath/services/`)
 - `chart_service.py` - Business logic for chart operations
 - `response_formatters.py` - Format domain objects for API responses
 
@@ -173,14 +173,14 @@ The codebase follows a clean, layered architecture:
 ## Testing Strategy
 
 - **Backend**: pytest with test files in `tests/`
-- **Coverage**: Use `uv run pytest --cov=astroguide`
+- **Coverage**: Use `uv run pytest --cov=astralmath`
 - **Test Structure**: Each module has corresponding test file
 - **Sample Data**: Tests use known birth charts for validation
 
 ## Common Development Patterns
 
 ### Adding New Astrological Calculations
-1. Create new module in `astroguide/`
+1. Create new module in `astralmath/`
 2. Import and integrate in `chart.py` VedicChart class
 3. Add to `__init__.py` exports if public API
 4. Create corresponding tests

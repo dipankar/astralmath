@@ -1,10 +1,10 @@
 # Configuration
 
-Configure AstroGuide for your needs.
+Configure AstralMath for your needs.
 
 ## Environment Variables
 
-AstroGuide uses environment variables for optional features. Create a `.env` file in the project root:
+AstralMath uses environment variables for optional features. Create a `.env` file in the project root:
 
 ```bash
 # .env
@@ -34,7 +34,7 @@ OPENAI_API_KEY=sk-your-key-here
 ### Using AI Interpretations
 
 ```python
-from astroguide import VedicChart, interpret_chart
+from astralmath import VedicChart, interpret_chart
 
 chart = VedicChart(birth_time, lat, lon, timezone)
 
@@ -45,13 +45,13 @@ print(interpretation)
 
 ## Ayanamsa Settings
 
-AstroGuide uses the Lahiri ayanamsa by default. This is configured in the core library and follows traditional Vedic astrology standards.
+AstralMath uses the Lahiri ayanamsa by default. This is configured in the core library and follows traditional Vedic astrology standards.
 
 ## Web API Configuration
 
 ### CORS Settings
 
-The Web API allows cross-origin requests by default for local development. For production, configure allowed origins in `astroguide/web.py`.
+The Web API allows cross-origin requests by default for local development. For production, configure allowed origins in `astralmath/web.py`.
 
 ### Port Configuration
 
@@ -61,12 +61,12 @@ Default ports:
 
 Change the backend port:
 ```bash
-uv run uvicorn astroguide.web:app --port 9000
+uv run uvicorn astralmath.web:app --port 9000
 ```
 
 Change the frontend port:
 ```bash
-cd astroguide-ui
+cd astralmath-ui
 npm run dev -- --port 3000
 ```
 
@@ -101,7 +101,7 @@ asyncio_mode = auto
 
 Run tests with coverage:
 ```bash
-uv run pytest --cov=astroguide
+uv run pytest --cov=astralmath
 ```
 
 ## Production Configuration
@@ -115,13 +115,13 @@ For production deployments:
 make backend-prod
 
 # Or manually with gunicorn
-uv run gunicorn astroguide.web:app -w 4 -k uvicorn.workers.UvicornWorker
+uv run gunicorn astralmath.web:app -w 4 -k uvicorn.workers.UvicornWorker
 ```
 
 ### Building the Frontend
 
 ```bash
-cd astroguide-ui
+cd astralmath-ui
 npm run build
 npm run preview  # Test production build
 ```

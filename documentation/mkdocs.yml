@@ -1,10 +1,10 @@
-site_name: AstroGuide Documentation
+site_name: AstralMath Documentation
 site_description: Comprehensive Vedic Astrology Toolkit - Birth Charts, Dashas, Compatibility Analysis
 site_author: Dipankar Sarkar
-site_url: https://astroguide.readthedocs.io
+site_url: https://astralmath.readthedocs.io
 
-repo_name: astroguide
-repo_url: https://github.com/yourusername/astroguide
+repo_name: astralmath
+repo_url: https://github.com/yourusername/astralmath
 
 theme:
   name: material
@@ -98,7 +98,7 @@ nav:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/yourusername/astroguide
+      link: https://github.com/yourusername/astralmath
   version:
     provider: mike
 

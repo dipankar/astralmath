@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Test suite for the AstroGuide web service API endpoints.
+Test suite for the AstralMath web service API endpoints.
 """
 
 import pytest
@@ -11,7 +11,7 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from fastapi.testclient import TestClient
-from astroguide.web import app
+from astralmath.web import app
 
 
 class TestAPIEndpoints:

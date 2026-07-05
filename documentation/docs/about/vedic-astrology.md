@@ -18,7 +18,7 @@ Vedic astrology, also called Jyotish (meaning "science of light"), is an ancient
 
 ### The Ayanamsa
 
-The difference between sidereal and tropical zodiacs is called the ayanamsa. AstroGuide uses the Lahiri ayanamsa (approximately 24°).
+The difference between sidereal and tropical zodiacs is called the ayanamsa. AstralMath uses the Lahiri ayanamsa (approximately 24°).
 
 ```
 Tropical position - Ayanamsa = Sidereal position
@@ -189,7 +189,7 @@ Vedic astrology has roots in:
 - *Astrology of the Seers* by David Frawley
 - *The Art and Science of Vedic Astrology* by Ryan Kurczak
 
-### AstroGuide Documentation
+### AstralMath Documentation
 
 - [Birth Charts](../user-guide/birth-charts.md)
 - [Planets](../user-guide/planets.md)

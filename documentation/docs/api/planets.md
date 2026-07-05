@@ -7,7 +7,7 @@ The `Planet` class represents a celestial body with its position and astrologica
 Planets are accessed through a `VedicChart` object:
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 
 chart = VedicChart(birth_time, lat, lon, timezone)
 
@@ -234,7 +234,7 @@ NATURAL_ENEMIES = {
 ## Example: Complete Planet Analysis
 
 ```python
-from astroguide import VedicChart
+from astralmath import VedicChart
 
 chart = VedicChart(birth_time, lat, lon, timezone)
 

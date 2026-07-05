@@ -1,8 +1,8 @@
-# AstroGuide Testing Documentation
+# AstralMath Testing Documentation
 
 ## Overview
 
-The AstroGuide project includes a comprehensive testing suite that covers core functionality, API endpoints, and compatibility calculations. All tests are organized in the `tests/` directory with proper import paths and pytest integration.
+The AstralMath project includes a comprehensive testing suite that covers core functionality, API endpoints, and compatibility calculations. All tests are organized in the `tests/` directory with proper import paths and pytest integration.
 
 ## Test Structure
 
@@ -80,7 +80,7 @@ async def test_chart_endpoint_invalid_data() # Error handling validation
 
 1. **Python Environment**: Ensure Python 3.11+ is installed
 2. **Dependencies**: Install test dependencies
-3. **AstroGuide Package**: Install the main package
+3. **AstralMath Package**: Install the main package
 
 ```bash
 # Install dependencies
@@ -99,7 +99,7 @@ pip install pytest pytest-cov pytest-asyncio
 pytest tests/
 
 # With coverage
-pytest tests/ --cov=astroguide --cov-report=html
+pytest tests/ --cov=astralmath --cov-report=html
 
 # Verbose output
 pytest tests/ -v
@@ -130,11 +130,11 @@ python test_api_endpoints.py
 
 ### Web Service Testing
 
-API endpoint tests require the AstroGuide web service to be running:
+API endpoint tests require the AstralMath web service to be running:
 
 ```bash
 # Terminal 1: Start the web service
-uv run uvicorn astroguide.web:app --host 0.0.0.0 --port 8000
+uv run uvicorn astralmath.web:app --host 0.0.0.0 --port 8000
 
 # Terminal 2: Run API tests
 pytest tests/test_api_endpoints.py
@@ -242,7 +242,7 @@ Tests are designed for CI/CD integration:
 - name: Run Tests
   run: |
     uv sync --all-extras
-    pytest tests/ --cov=astroguide
+    pytest tests/ --cov=astralmath
 ```
 
 ### Test Coverage Goals
@@ -299,10 +299,10 @@ Generate comprehensive coverage reports:
 
 ```bash
 # HTML coverage report
-pytest tests/ --cov=astroguide --cov-report=html
+pytest tests/ --cov=astralmath --cov-report=html
 
 # Terminal coverage report
-pytest tests/ --cov=astroguide --cov-report=term-missing
+pytest tests/ --cov=astralmath --cov-report=term-missing
 ```
 
 ### Test Results Export
@@ -317,4 +317,4 @@ pytest tests/ --junitxml=test-results.xml
 pytest tests/ --json-report --json-report-file=test-results.json
 ```
 
-This comprehensive testing suite ensures the reliability, accuracy, and performance of the AstroGuide Vedic astrology calculations across all components and interfaces.
+This comprehensive testing suite ensures the reliability, accuracy, and performance of the AstralMath Vedic astrology calculations across all components and interfaces.
