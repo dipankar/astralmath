@@ -1,7 +1,5 @@
-from .real_time_astronomy import RealTimeAstronomy
 from .calculations import calculate_transits, interpret_transits
 from .interpretations.chart_interpreter import get_detailed_planet_interpretation
-from .llm_interface import VedicAstrologyExpert
 
 class VedicChart:
     def __init__(self, date, lat, lon, timezone):
@@ -138,6 +136,9 @@ class VedicChart:
         :param query: The user's query about the chart
         :return: The expert's interpretation as a string
         """
+        # Imported lazily so the AI stack (an optional `ai` extra) is only
+        # required when an interpretation is actually requested.
+        from .llm_interface import VedicAstrologyExpert
         expert = VedicAstrologyExpert(expert_personality)
         return expert.get_interpretation(self, query)
 

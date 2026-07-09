@@ -1,38 +1,67 @@
 [project]
 name = "astralmath"
-version = "0.1.0"
-description = "A comprehensive Vedic astrology library with CLI, web API, and web UI"
+description = "The open-source, astronomy-driven engine for astrology — accurate Vedic birth-chart calculations on Swiss Ephemeris, with an optional CLI, web API, and AI interpretations."
 authors = [{ name = "Dipankar Sarkar", email = "me@dipankar.name" }]
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
-keywords = ["vedic astrology", "jyotish", "astrology", "chart calculation", "birth chart"]
+keywords = [
+    "vedic astrology",
+    "jyotish",
+    "astrology",
+    "swiss ephemeris",
+    "birth chart",
+    "nakshatra",
+    "dasha",
+    "ephemeris",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dynamic = ["version"]
+
+# Lean core: only what a chart calculation actually needs.
 dependencies = [
-    "matplotlib>=3.9.2",
-    "swisseph>=0.0.0.dev1",
-    "pytz>=2024.2",
     "pyswisseph>=2.10.3.2",
-    "python-dotenv>=1.0.1",
-    "requests>=2.32.3",
-    "openai>=1.48.0",
-    "fastapi>=0.112.0",
-    "uvicorn>=0.30.5",
-    "pydantic>=2.9.2",
-    "aiohttp>=3.12.15",
-    "typer>=0.12.3",
-    "dspy-ai>=2.5.0",
-    "PyJWT>=2.8.0",
-    "cryptography>=41.0.0",
+    "pytz>=2024.2",
 ]
 
 [project.optional-dependencies]
+# Chart drawing (matplotlib).
+viz = ["matplotlib>=3.9.2"]
+# FastAPI web API + real-time data + session auth.
+web = [
+    "fastapi>=0.112.0",
+    "uvicorn>=0.30.5",
+    "pydantic>=2.9.2",
+    "requests>=2.32.3",
+    "python-dotenv>=1.0.1",
+    "PyJWT>=2.8.0",
+]
+# LLM-powered chart interpretations.
+ai = [
+    "openai>=1.48.0",
+    "dspy-ai>=2.5.0",
+]
+# Everything.
+all = ["astralmath[viz,web,ai]"]
 dev = [
     "pytest>=8.3.2",
     "pytest-cov>=5.0.0",
     "pytest-asyncio>=0.24.0",
     "httpx>=0.27.0",
     "black>=24.8.0",
-    "flake8>=7.1.1",
+    "ruff>=0.6.0",
     "mypy>=1.11.1",
 ]
 docs = [
@@ -49,10 +78,25 @@ astralmath = "astralmath.cli:main"
 Homepage = "https://www.astralmath.com"
 Repository = "https://github.com/astralmath/astralmath"
 Documentation = "https://github.com/astralmath/astralmath#readme"
+Issues = "https://github.com/astralmath/astralmath/issues"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "astralmath/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["astralmath"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/astralmath",
+    "/README.md",
+    "/LICENSE",
+    "/pyproject.toml",
+]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
