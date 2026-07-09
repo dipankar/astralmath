@@ -1,9 +1,14 @@
 # AstralMath
 
-A comprehensive Vedic astrology toolkit providing accurate birth chart calculations, interpretations, and multiple interfaces for astrological analysis.
+### Astrology, solved by mathematics.
+
+The open-source, astronomy-driven engine for astrology — accurate birth-chart calculations, interpretations, and multiple interfaces (Python library, CLI, Web API, Web UI), all built on Swiss Ephemeris.
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Website](https://img.shields.io/badge/web-astralmath.com-8b7bff.svg)](https://www.astralmath.com)
+
+> This is the Python engine behind **[astralmath.com](https://www.astralmath.com)** — where the same Swiss Ephemeris calculations run in your browser via WebAssembly. Astronomy is exact; interpretation is a labelled tradition, never dressed up as prediction.
 
 ## Features
 
@@ -180,13 +185,13 @@ Comprehensive documentation is available in the [`docs/`](docs/) directory:
 
 - **Python**: 3.11 or higher
 - **Node.js**: 16+ (for web UI)
-- **Dependencies**: Swiss Ephemeris, FastAPI, SvelteKit
+- **Dependencies**: Swiss Ephemeris, FastAPI, Vue 3
 
 ## Development
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/astralmath.git
+git clone https://github.com/Skelf-Research/astralmath.git
 cd astralmath
 
 # Install dependencies
@@ -250,8 +255,8 @@ MIT License - see [LICENSE](LICENSE) file for details.
 ## Support
 
 - **Documentation**: [docs/](docs/) directory
-- **Issues**: [GitHub Issues](https://github.com/yourusername/astralmath/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/yourusername/astralmath/discussions)
+- **Issues**: [GitHub Issues](https://github.com/Skelf-Research/astralmath/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/Skelf-Research/astralmath/discussions)
 
 ---
 

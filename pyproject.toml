@@ -46,8 +46,9 @@ docs = [
 astralmath = "astralmath.cli:main"
 
 [project.urls]
-Repository = "https://github.com/yourusername/astralmath"
-Documentation = "https://github.com/yourusername/astralmath#readme"
+Homepage = "https://www.astralmath.com"
+Repository = "https://github.com/Skelf-Research/astralmath"
+Documentation = "https://github.com/Skelf-Research/astralmath#readme"
 
 [build-system]
 requires = ["hatchling"]
