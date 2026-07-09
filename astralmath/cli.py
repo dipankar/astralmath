@@ -2,7 +2,6 @@ import argparse
 from datetime import datetime
 import pytz
 from astralmath import VedicChart, calculate_compatibility
-from astralmath import draw_north_indian_chart, draw_south_indian_chart
 
 __version__ = "0.1.0"
 
@@ -15,9 +14,14 @@ def chart_command(args):
         # Create chart
         chart_obj = VedicChart(birth_datetime, args.latitude, args.longitude, args.timezone)
         
-        # Save chart visualization
+        # Save chart visualization (drawing needs the optional 'viz' extra).
+        try:
+            from astralmath import draw_north_indian_chart
+        except ImportError:
+            print("Chart drawing requires matplotlib. Install it with: pip install astralmath[viz]")
+            return
         draw_north_indian_chart(chart_obj, args.output)
-        
+
         print(f"Chart generated successfully and saved to {args.output}")
     except Exception as e:
         print(f"Error generating chart: {str(e)}")
