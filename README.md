@@ -191,7 +191,7 @@ Comprehensive documentation is available in the [`docs/`](docs/) directory:
 
 ```bash
 # Clone the repository
-git clone https://github.com/Skelf-Research/astralmath.git
+git clone https://github.com/astralmath/astralmath.git
 cd astralmath
 
 # Install dependencies
@@ -255,8 +255,8 @@ MIT License - see [LICENSE](LICENSE) file for details.
 ## Support
 
 - **Documentation**: [docs/](docs/) directory
-- **Issues**: [GitHub Issues](https://github.com/Skelf-Research/astralmath/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/Skelf-Research/astralmath/discussions)
+- **Issues**: [GitHub Issues](https://github.com/astralmath/astralmath/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/astralmath/astralmath/discussions)
 
 ---
 
